@@ -1,77 +1,61 @@
 import React from 'react';
-import { FestiveLightsHeader } from './components/FestiveLightsHeader';
+import { TopNavbar } from './components/TopNavbar';
 import { AmbientBackground } from './components/AmbientBackground';
-import { OfferCountdownTimer } from './components/OfferCountdownTimer';
-import { RecentPurchaseToast } from './components/RecentPurchaseToast';
 import { HeroBanner } from './components/HeroBanner';
+import { ExperienceSection } from './components/ExperienceSection';
 import { PricingSection } from './components/PricingSection';
 import { AccessGuideSection } from './components/AccessGuideSection';
 import { AppShowcaseSection } from './components/AppShowcaseSection';
 import { BenefitsSection } from './components/BenefitsSection';
 import { HelpSection } from './components/HelpSection';
 import { MainFooter } from './components/MainFooter';
+import { CampaignPopups } from './components/CampaignPopups';
+import { StickyMobileCTA } from './components/StickyMobileCTA';
 
 export default function App() {
-  const monthlyCheckoutUrl = 'https://learn.monkhoodclub.com/web/checkout/6a690eba258d6e22aee85fcf';
-  const yearlyCheckoutUrl = 'https://learn.monkhoodclub.com/web/checkout/6a78bec74acf6bf7224468b2';
-
   return (
-    <div className="min-h-screen text-slate-100 font-['Outfit',sans-serif] selection:bg-amber-500/40 selection:text-amber-100 antialiased relative overflow-x-hidden bg-[#10031c]">
-      {/* Grand Top Festive Lightings Header with Cascading Strings, Hanging Brass Lanterns & Glowing Diyas */}
-      <FestiveLightsHeader />
-
-      {/* Royal Velvet Plum Canvas Ambient Particle Glow */}
+    <div
+      id="top"
+      className="min-h-screen bg-[#051813] text-[#F7F1E5] antialiased relative overflow-x-clip selection:bg-[#C6A15B]/40 selection:text-[#FFF9EF]"
+    >
+      {/* Continuous Midnight-Emerald, Gold Bokeh & Sacred Lotus Mandala Atmosphere */}
       <AmbientBackground />
 
-      {/* Main Festive Content Stream */}
+      {/* Sticky Illuminated Announcement Bar + Draped Golden String Lights (Header removed) */}
+      <TopNavbar />
+
+      {/* Main Campaign Flow */}
       <main className="relative z-10">
-        {/* Extended 1-Day Urgency Countdown & Seats Warning (Tuesday, November 10, 2026 - Ends Midnight) */}
-        <div className="mt-3 sm:mt-5 mb-4 sm:mb-6">
-          <OfferCountdownTimer />
-        </div>
+        {/* Hero Section with Highlighted Headline & Exact Uploaded New Year 2027 Banner */}
+        <HeroBanner />
 
-        {/* Replacement Hero Banner with User's Uploaded Festive Season Special Offer Graphic */}
-        <div className="mb-4 sm:mb-8">
-          <HeroBanner />
-        </div>
+        {/* Discover the Monkhood Club Experience — 7 Actual Membership Features */}
+        <ExperienceSection />
 
-        {/* Regular Pricing Stacks (Monthly ₹51 & Yearly ₹499) */}
-        <div className="mb-8 sm:mb-14">
-          <PricingSection
-            customMonthlyUrl={monthlyCheckoutUrl}
-            customYearlyUrl={yearlyCheckoutUrl}
-          />
-        </div>
+        {/* Single Ornate Yearly Membership Card (₹499 crossed out, ₹399 Offer Price) */}
+        <PricingSection />
 
-        {/* Access Guide in Royal Plum & Ornate Gold */}
-        <div className="mb-8 sm:mb-14">
-          <AccessGuideSection />
-        </div>
+        {/* 3-Step Illuminated Onboarding Guide */}
+        <AccessGuideSection />
 
-        {/* Interactive App Showcase in Festive Frame */}
-        <div className="mb-8 sm:mb-14">
-          <AppShowcaseSection />
-        </div>
+        {/* Interactive Gold-Rimmed Monkhood Club App Showcase */}
+        <AppShowcaseSection />
 
-        {/* Shimmering Action CTAs & Value Pillars */}
-        <div className="mb-8 sm:mb-14">
-          <BenefitsSection
-            customMonthlyUrl={monthlyCheckoutUrl}
-            customYearlyUrl={yearlyCheckoutUrl}
-          />
-        </div>
+        {/* Membership Highlights & Shimmering Final Conversion CTA */}
+        <BenefitsSection />
 
-        {/* Need Help Card with Contact Options */}
-        <div className="mb-6 sm:mb-10">
-          <HelpSection />
-        </div>
+        {/* Support Card (Preserved Phone & Email) */}
+        <HelpSection />
       </main>
 
-      {/* Footer */}
+      {/* Midnight-Emerald Editorial Footer */}
       <MainFooter />
 
-      {/* Real-Time Mobile-Friendly Indian Name Recent Purchase Pop-up (every 7-10s) */}
-      <RecentPurchaseToast />
+      {/* Compact Glowing Mobile Sticky Checkout Bar */}
+      <StickyMobileCTA />
+
+      {/* Fixed Bottom-Right New Year 2027 Promotional Notifications */}
+      <CampaignPopups />
     </div>
   );
 }

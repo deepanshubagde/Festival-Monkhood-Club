@@ -1,7 +1,5 @@
 import React from 'react';
 import {
-  Sparkles,
-  ArrowRight,
   Sun,
   Users,
   BookOpen,
@@ -11,142 +9,125 @@ import {
   Video,
   MessageCircle,
 } from 'lucide-react';
-import { DiyaLamp } from './FestiveLightsHeader';
-
-interface BenefitsProps {
-  customMonthlyUrl?: string;
-  customYearlyUrl?: string;
-}
-
-const triggerHaptic = () => {
-  try {
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate(10);
-    }
-  } catch {
-    // Ignore
-  }
-};
-
-const prefetchUrl = (url: string) => {
-  try {
-    const link = document.createElement('link');
-    link.rel = 'prefetch';
-    link.href = url;
-    link.as = 'document';
-    document.head.appendChild(link);
-  } catch {
-    // Ignore
-  }
-};
+import { CAMPAIGN, prefetchCheckout, triggerHaptic } from '../config/campaign';
+import { LotusDivider } from './LotusMotif';
 
 const benefitsList = [
   { icon: Sun, label: 'Daily Guided Meditation' },
-  { icon: Users, label: 'Supportive Community' },
-  { icon: BookOpen, label: 'Premium Learning Library' },
+  { icon: Users, label: 'Supportive Digital Sangha' },
+  { icon: BookOpen, label: 'Recorded Learning Library' },
   { icon: GraduationCap, label: 'Learn at Your Own Pace' },
   { icon: TrendingUp, label: 'Continuous Personal Growth' },
-  { icon: ShieldCheck, label: 'Trusted by the Monkhood Community' },
+  { icon: ShieldCheck, label: 'Habit-Building Challenges' },
   { icon: Video, label: 'Weekly Sunday Live Sessions' },
-  { icon: MessageCircle, label: 'Interactive Community Feed Access' },
+  { icon: MessageCircle, label: 'Community Discussions Feed' },
 ];
 
-export const BenefitsSection: React.FC<BenefitsProps> = ({
-  customMonthlyUrl = 'https://learn.monkhoodclub.com/web/checkout/6a690eba258d6e22aee85fcf',
-  customYearlyUrl = 'https://learn.monkhoodclub.com/web/checkout/6a78bec74acf6bf7224468b2',
-}) => {
+export const BenefitsSection: React.FC = () => {
   return (
     <section
       id="benefits-section"
-      className="pt-6 sm:pt-10 pb-12 px-3 sm:px-6 lg:px-8 max-w-5xl mx-auto z-10 relative scroll-mt-6"
-      aria-label="Membership Benefits and Direct Actions"
+      className="section-scrim backdrop-blur-[2px] relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 z-10 scroll-mt-20"
+      aria-label="Membership Highlights and Final Invitation"
     >
-      {/* Monthly & Yearly Action Buttons */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5 mb-10 text-center w-full px-2 max-w-xl mx-auto">
-        {/* Monthly Action Button */}
-        <a
-          id="benefits-join-monthly-btn"
-          href={customMonthlyUrl}
-          target="_self"
-          rel="noopener"
-          aria-label="Join Monthly ₹51"
-          onPointerDown={e => {
-            e.currentTarget.setAttribute('data-active', 'true');
-            triggerHaptic();
-            prefetchUrl(customMonthlyUrl);
-          }}
-          onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
-          onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
-          onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
-          onTouchStart={e => {
-            e.currentTarget.setAttribute('data-active', 'true');
-            triggerHaptic();
-            prefetchUrl(customMonthlyUrl);
-          }}
-          onTouchEnd={e => e.currentTarget.removeAttribute('data-active')}
-          onTouchCancel={e => e.currentTarget.removeAttribute('data-active')}
-          onPointerEnter={() => prefetchUrl(customMonthlyUrl)}
-          className="btn-clicky group relative inline-flex items-center justify-center space-x-2.5 w-full sm:w-1/2 py-3.5 sm:py-4 px-6 rounded-full font-black text-xs sm:text-sm tracking-widest uppercase text-amber-200 shadow-[0_0_25px_rgba(180,83,9,0.3)] tap-instant cursor-pointer border border-amber-600/70 select-none min-h-[50px] bg-gradient-to-r from-[#2c1806] via-[#48280b] to-[#2c1806] hover:brightness-125 active:scale-[0.95]"
-        >
-          <span className="font-extrabold tracking-widest">
-            Join Monthly ₹51
-          </span>
-          <ArrowRight className="w-4 h-4 text-amber-300 group-hover:translate-x-1 transition-transform flex-shrink-0" />
-        </a>
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <p className="text-xs sm:text-[13px] font-bold tracking-[0.22em] uppercase text-[#FFE494] mb-3">
+            Your Digital Sangha Experience
+          </p>
+          <h2 className="font-editorial text-[clamp(2.1rem,4vw,3.25rem)] font-bold leading-[1.12] heading-champagne text-balance">
+            A Sacred Space for Consistent Growth
+          </h2>
+          <p className="mt-3 text-[15px] sm:text-base text-[#F5EFE2]/92 leading-[1.65] font-medium">
+            Everything you need to stay mindful, grounded, and supported every single week of 2027.
+          </p>
+        </div>
 
-        {/* Yearly Action Button */}
-        <a
-          id="benefits-join-yearly-btn"
-          href={customYearlyUrl}
-          target="_self"
-          rel="noopener"
-          aria-label="Join Yearly ₹499"
-          onPointerDown={e => {
-            e.currentTarget.setAttribute('data-active', 'true');
-            triggerHaptic();
-            prefetchUrl(customYearlyUrl);
-          }}
-          onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
-          onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
-          onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
-          onTouchStart={e => {
-            e.currentTarget.setAttribute('data-active', 'true');
-            triggerHaptic();
-            prefetchUrl(customYearlyUrl);
-          }}
-          onTouchEnd={e => e.currentTarget.removeAttribute('data-active')}
-          onTouchCancel={e => e.currentTarget.removeAttribute('data-active')}
-          onPointerEnter={() => prefetchUrl(customYearlyUrl)}
-          className="btn-clicky animate-gold-pulse group relative inline-flex items-center justify-center space-x-2.5 w-full sm:w-1/2 py-3.5 sm:py-4 px-6 rounded-full font-black text-xs sm:text-sm tracking-widest uppercase text-slate-950 shadow-[0_0_35px_rgba(251,191,36,0.85)] hover:shadow-[0_0_60px_rgba(251,191,36,1)] tap-instant cursor-pointer overflow-hidden border-2 border-yellow-100 select-none min-h-[50px] bg-gradient-to-r from-yellow-200 via-amber-300 to-yellow-400 active:scale-[0.95]"
-        >
-          <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/70 to-transparent -skew-x-12 animate-shimmer pointer-events-none" />
-          <Sparkles className="w-4 h-4 text-slate-950 animate-pulse flex-shrink-0" />
-          <span className="font-extrabold tracking-widest">
-            Join Yearly ₹499
-          </span>
-          <ArrowRight className="w-4 h-4 text-slate-950 group-hover:translate-x-1 transition-transform flex-shrink-0" />
-        </a>
-      </div>
-
-      {/* Trust & Value Pillars */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-        {benefitsList.map((item, idx) => {
-          const Icon = item.icon;
-          return (
-            <div
-              key={idx}
-              id={`benefit-pill-${idx}`}
-              className="flex items-center space-x-3 px-4 py-3 rounded-2xl bg-gradient-to-b from-[#24083a]/80 to-[#160426]/90 border border-amber-500/35 hover:border-amber-400/80 backdrop-blur-md transition-all shadow-[0_4px_20px_rgba(0,0,0,0.5)] hover:shadow-[0_0_20px_rgba(245,158,11,0.25)] group"
-            >
-              <div className="flex-shrink-0 text-amber-400 group-hover:scale-110 transition-transform">
-                <Icon className="w-4 h-4 text-amber-300" />
+        {/* Luminous Emerald & Gold Benefit Tiles */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-12 sm:mb-14">
+          {benefitsList.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.label}
+                id={`benefit-item-${idx}`}
+                className="group flex items-center gap-3 px-4 py-4 rounded-2xl emerald-card-surface border border-[#E6BD68]/55 hover:border-[#FFF4D1]/90 emerald-card-glow transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <div className="w-9 h-9 rounded-xl bg-[#124539] border border-[#E6BD68]/70 flex items-center justify-center flex-shrink-0 shadow-[0_0_16px_rgba(230,189,104,0.25)]">
+                  <Icon className="w-4.5 h-4.5 text-[#FFE494]" />
+                </div>
+                <span className="text-[13.5px] font-semibold text-[#FFFDF7] leading-snug">
+                  {item.label}
+                </span>
               </div>
-              <span className="text-xs font-semibold text-slate-200 group-hover:text-amber-200 transition-colors truncate">
-                {item.label}
+            );
+          })}
+        </div>
+
+        <LotusDivider tone="ivory" className="mb-10 sm:mb-12" />
+
+        {/* Rich Final Conversion Callout */}
+        <div className="rounded-[28px] p-[2px] bg-gradient-to-r from-[#C6A15B]/75 via-[#FFF4D1]/95 to-[#C6A15B]/75 emerald-card-glow-featured max-w-3xl mx-auto">
+          <div className="rounded-[26px] px-6 py-10 sm:px-12 sm:py-13 emerald-card-surface text-center">
+            <p className="text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#FFE494] mb-4">
+              New Year 2027 Offer – Limited Seats · Limited Time Only!
+            </p>
+            <h3 className="font-editorial text-[clamp(2rem,4.2vw,3.1rem)] font-bold leading-[1.18] tracking-[0.01em] text-[#FFF9EF] mb-5 text-balance">
+              <span className="block mb-1.5">Step Into 2027 With</span>
+              <span className="highlight-gold uppercase tracking-[0.04em]">
+                Clarity, Peace and Purpose
+              </span>
+            </h3>
+
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-5 py-2.5 rounded-2xl bg-[#03130F]/95 border border-[#E6BD68]/50 mb-7 tabular-nums-lining">
+              <span className="text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#F5EFE2]/90">
+                Yearly Membership
+              </span>
+              <span className="text-[#C6A15B]/60" aria-hidden="true">·</span>
+              <del className="text-base sm:text-lg font-semibold text-[#C6CFC3] decoration-[#F06D54] decoration-2">
+                {CAMPAIGN.originalPrice}
+              </del>
+              <strong className="font-price text-3xl sm:text-4xl font-bold price-399-highlight leading-none">
+                {CAMPAIGN.offerPrice}
+              </strong>
+              <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#06211A] bg-gradient-to-r from-[#FFF3C4] to-[#E0B961] px-2.5 py-0.5 rounded-full">
+                {CAMPAIGN.discountLabel}
               </span>
             </div>
-          );
-        })}
+
+            <div>
+              <a
+                id="benefits-join-yearly-btn"
+                href={CAMPAIGN.checkoutUrl}
+                target="_self"
+                rel="noopener"
+                aria-label="Claim Your Offer — Yearly Membership ₹399"
+                onPointerEnter={() => prefetchCheckout()}
+                onPointerDown={e => {
+                  e.currentTarget.setAttribute('data-active', 'true');
+                  triggerHaptic();
+                  prefetchCheckout();
+                }}
+                onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
+                onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
+                onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
+                className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[270px] px-9 sm:px-12 py-4 rounded-full text-sm sm:text-[15px] font-extrabold tracking-[0.12em] uppercase leading-none min-h-[58px] whitespace-nowrap"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-shimmer pointer-events-none"
+                />
+                <span className="relative z-10 flex items-center justify-center w-full text-center">
+                  Claim Your Offer
+                </span>
+              </a>
+            </div>
+
+            <p className="mt-4 text-xs sm:text-[13px] text-[#F5EFE2]/80 font-medium">
+              {CAMPAIGN.tagline}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

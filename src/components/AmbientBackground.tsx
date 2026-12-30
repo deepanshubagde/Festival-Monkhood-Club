@@ -1,70 +1,72 @@
 import React, { useEffect, useRef } from 'react';
 
-// Sacred Geometry Lotus Mandala in Festive Gold & Amber
-export const SacredMandala: React.FC<{ className?: string }> = ({
-  className = 'w-[600px] h-[600px] opacity-20',
-}) => {
-  return (
-    <svg
-      viewBox="0 0 400 400"
-      className={`pointer-events-none transition-transform duration-1000 ${className}`}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      style={{ willChange: 'transform', transform: 'translateZ(0)' }}
-    >
-      <defs>
-        <radialGradient id="festiveLotusGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#fde047" stopOpacity="0.5" />
-          <stop offset="40%" stopColor="#f59e0b" stopOpacity="0.25" />
-          <stop offset="75%" stopColor="#c026d3" stopOpacity="0.1" />
-          <stop offset="100%" stopColor="#10031c" stopOpacity="0" />
-        </radialGradient>
-      </defs>
+// Sacred Geometry Lotus Mandala in Antique Champagne Gold
+export const SacredLotusMandala: React.FC<{ className?: string }> = ({
+  className = 'w-[600px] h-[600px]',
+}) => (
+  <svg
+    viewBox="0 0 400 400"
+    className={`pointer-events-none ${className}`}
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <defs>
+      <radialGradient id="emeraldMandalaGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stopColor="#F0DCA6" stopOpacity="0.42" />
+        <stop offset="40%" stopColor="#C6A15B" stopOpacity="0.2" />
+        <stop offset="72%" stopColor="#123C32" stopOpacity="0.12" />
+        <stop offset="100%" stopColor="#051813" stopOpacity="0" />
+      </radialGradient>
+    </defs>
 
-      <circle cx="200" cy="200" r="185" fill="url(#festiveLotusGlow)" opacity="0.25" />
-      <circle cx="200" cy="200" r="190" stroke="#fde047" strokeWidth="0.8" strokeDasharray="6 6" opacity="0.5" />
-      <circle cx="200" cy="200" r="160" stroke="#f59e0b" strokeWidth="0.8" opacity="0.5" />
-      <circle cx="200" cy="200" r="120" stroke="#fde047" strokeWidth="0.6" strokeDasharray="4 4" opacity="0.4" />
-      <circle cx="200" cy="200" r="80" stroke="#f59e0b" strokeWidth="0.8" opacity="0.5" />
-      <circle cx="200" cy="200" r="40" stroke="#fef08a" strokeWidth="0.8" opacity="0.6" />
+    <circle cx="200" cy="200" r="185" fill="url(#emeraldMandalaGlow)" opacity="0.35" />
+    <circle cx="200" cy="200" r="190" stroke="#F0DCA6" strokeWidth="0.7" strokeDasharray="6 7" opacity="0.45" />
+    <circle cx="200" cy="200" r="160" stroke="#C6A15B" strokeWidth="0.8" opacity="0.45" />
+    <circle cx="200" cy="200" r="120" stroke="#F0DCA6" strokeWidth="0.6" strokeDasharray="4 5" opacity="0.38" />
+    <circle cx="200" cy="200" r="80" stroke="#C6A15B" strokeWidth="0.8" opacity="0.45" />
+    <circle cx="200" cy="200" r="40" stroke="#FAF0CE" strokeWidth="0.7" opacity="0.52" />
 
-      {/* 12 Outer Petals */}
-      {Array.from({ length: 12 }).map((_, i) => (
-        <g key={`outer-${i}`} transform={`rotate(${i * 30} 200 200)`}>
-          <path
-            d="M200 35 C238 85 238 140 200 180 C162 140 162 85 200 35 Z"
-            stroke="#fde047"
-            strokeWidth="0.9"
-            fill="rgba(253, 224, 71, 0.025)"
-            opacity="0.6"
-          />
-          <circle cx="200" cy="25" r="2.8" fill="#fef08a" opacity="0.8" />
-        </g>
-      ))}
+    {Array.from({ length: 12 }).map((_, i) => (
+      <g key={`outer-${i}`} transform={`rotate(${i * 30} 200 200)`}>
+        <path
+          d="M200 35 C238 85 238 140 200 180 C162 140 162 85 200 35 Z"
+          stroke="#F0DCA6"
+          strokeWidth="0.85"
+          fill="rgba(240, 220, 166, 0.03)"
+          opacity="0.55"
+        />
+        <circle cx="200" cy="24" r="2.2" fill="#F0DCA6" opacity="0.72" />
+      </g>
+    ))}
 
-      {/* 12 Inner Petals */}
-      {Array.from({ length: 12 }).map((_, i) => (
-        <g key={`inner-${i}`} transform={`rotate(${i * 30 + 15} 200 200)`}>
-          <path
-            d="M200 75 C222 115 222 145 200 172 C178 145 178 115 200 75 Z"
-            stroke="#f59e0b"
-            strokeWidth="0.8"
-            fill="rgba(245, 158, 11, 0.04)"
-            opacity="0.5"
-          />
-        </g>
-      ))}
+    {Array.from({ length: 12 }).map((_, i) => (
+      <g key={`inner-${i}`} transform={`rotate(${i * 30 + 15} 200 200)`}>
+        <path
+          d="M200 78 C222 115 222 145 200 172 C178 145 178 115 200 78 Z"
+          stroke="#C6A15B"
+          strokeWidth="0.75"
+          fill="rgba(198, 161, 91, 0.045)"
+          opacity="0.48"
+        />
+      </g>
+    ))}
 
-      <circle cx="200" cy="200" r="9" fill="#fef08a" opacity="0.9" />
-      <circle cx="200" cy="200" r="4" fill="#ffffff" opacity="0.95" />
-    </svg>
-  );
-};
+    <circle cx="200" cy="200" r="7" fill="#F0DCA6" opacity="0.78" />
+    <circle cx="200" cy="200" r="3" fill="#FFF9EF" opacity="0.9" />
+  </svg>
+);
 
 export const AmbientBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d', { alpha: true });
@@ -84,25 +86,22 @@ export const AmbientBackground: React.FC = () => {
     };
     window.addEventListener('resize', onResize, { passive: true });
 
-    // Golden festive spark particles & warm embers
-    const particleCount = window.innerWidth < 640 ? 24 : 45;
-    const particles = Array.from({ length: particleCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      radius: Math.random() * 2.2 + 0.6,
-      alpha: Math.random() * 0.45 + 0.15,
-      speedY: -(Math.random() * 0.28 + 0.08),
-      speedX: (Math.random() - 0.5) * 0.16,
-      pulse: Math.random() * 0.025 + 0.009,
-      color:
-        Math.random() > 0.45
-          ? '#fde047'
-          : Math.random() > 0.25
-            ? '#f59e0b'
-            : Math.random() > 0.1
-              ? '#ea580c'
-              : '#ffffff',
-    }));
+    // Calm floating champagne-gold motes & soft bokeh orbs
+    const count = window.innerWidth < 640 ? 22 : 42;
+    const motes = Array.from({ length: count }, (_, i) => {
+      const isBokeh = i % 6 === 0;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: isBokeh ? Math.random() * 14 + 7 : Math.random() * 2 + 0.7,
+        alpha: isBokeh ? Math.random() * 0.09 + 0.03 : Math.random() * 0.42 + 0.14,
+        speedY: -(Math.random() * 0.22 + 0.06),
+        speedX: (Math.random() - 0.5) * 0.12,
+        phase: Math.random() * Math.PI * 2,
+        isBokeh,
+        color: i % 3 === 0 ? '#FAF0CE' : i % 3 === 1 ? '#F0DCA6' : '#C6A15B',
+      };
+    });
 
     let frame = 0;
     let isRunning = true;
@@ -111,20 +110,27 @@ export const AmbientBackground: React.FC = () => {
       if (!isRunning) return;
       ctx.clearRect(0, 0, width, height);
 
-      for (let i = 0; i < particleCount; i++) {
-        const p = particles[i];
+      for (let i = 0; i < count; i++) {
+        const p = motes[i];
         p.y += p.speedY;
         p.x += p.speedX;
-        p.alpha += Math.sin(frame * 0.04) * p.pulse;
+        const twinkle = 0.78 + 0.22 * Math.sin(frame * 0.025 + p.phase);
 
-        if (p.y < -10) p.y = height + 10;
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
+        if (p.y < -25) p.y = height + 25;
+        if (p.x < -25) p.x = width + 25;
+        if (p.x > width + 25) p.x = -25;
 
         ctx.beginPath();
-        ctx.arc(p.x | 0, p.y | 0, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = Math.max(0.08, Math.min(0.65, p.alpha));
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        if (p.isBokeh) {
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
+          grad.addColorStop(0, p.color);
+          grad.addColorStop(1, 'rgba(198,161,91,0)');
+          ctx.fillStyle = grad;
+        } else {
+          ctx.fillStyle = p.color;
+        }
+        ctx.globalAlpha = p.alpha * twinkle;
         ctx.fill();
       }
 
@@ -156,21 +162,24 @@ export const AmbientBackground: React.FC = () => {
   return (
     <div
       id="ambient-background"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden flex items-center justify-center bg-[#10031c]"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#051813]"
       aria-hidden="true"
     >
-      {/* Royal Velvet Plum Radial Auras */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[600px] bg-gradient-to-b from-[#491167]/45 via-[#2b0840]/30 to-transparent blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/3 -left-32 w-[500px] h-[500px] rounded-full bg-amber-600/15 blur-[120px] pointer-events-none" />
-      <div className="absolute top-1/2 -right-32 w-[500px] h-[500px] rounded-full bg-[#801b9e]/20 blur-[130px] pointer-events-none" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[450px] bg-gradient-to-t from-amber-600/15 via-[#390954]/25 to-transparent blur-[120px] pointer-events-none" />
+      {/* Layered Deep Emerald, Dark Teal & Warm Champagne Gold Ambient Lighting */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1400px] h-[680px] bg-gradient-to-b from-[#13463A]/60 via-[#0B3028]/35 to-transparent blur-[110px]" />
+      <div className="absolute top-[28%] -left-40 w-[560px] h-[560px] rounded-full bg-[#C6A15B]/16 blur-[130px]" />
+      <div className="absolute top-[48%] -right-40 w-[580px] h-[580px] rounded-full bg-[#0E4A42]/38 blur-[130px]" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[520px] bg-gradient-to-t from-[#C6A15B]/16 via-[#0B3028]/30 to-transparent blur-[120px]" />
 
-      {/* Floating Canvas Sparks */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-75 pointer-events-none" />
+      {/* Subtle Diagonal Champagne Light Beams */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_15%,rgba(240,220,166,0.08)_0%,transparent_48%),radial-gradient(ellipse_at_80%_75%,rgba(198,161,91,0.08)_0%,transparent_48%)]" />
+
+      {/* Floating Golden Motes & Soft Bokeh */}
+      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-90" />
 
       {/* Rotating Sacred Lotus Mandala */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20 pointer-events-none">
-        <SacredMandala className="w-[450px] h-[450px] sm:w-[700px] sm:h-[700px] lg:w-[900px] lg:h-[900px] animate-spin-slow" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.18]">
+        <SacredLotusMandala className="w-[460px] h-[460px] sm:w-[740px] sm:h-[740px] lg:w-[960px] lg:h-[960px] animate-spin-slow" />
       </div>
     </div>
   );

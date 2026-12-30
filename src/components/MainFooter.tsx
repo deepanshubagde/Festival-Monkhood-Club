@@ -1,23 +1,46 @@
 import React from 'react';
-import { DiyaLamp } from './FestiveLightsHeader';
+import { CAMPAIGN } from '../config/campaign';
+import { LotusIcon } from './LotusMotif';
 
 export const MainFooter: React.FC = () => {
   return (
     <footer
       id="main-footer"
-      className="py-10 sm:py-14 border-t border-amber-500/20 text-center text-xs text-slate-400 relative z-10 bg-[#0d0218]/90 backdrop-blur-md"
+      className="relative z-10 border-t border-[#C6A15B]/35 bg-[#03110E]/92 backdrop-blur-md py-12 sm:py-14 pb-28 px-4 sm:px-6 lg:px-8"
     >
-      <div className="max-w-4xl mx-auto px-4 space-y-3">
+      <div className="max-w-5xl mx-auto text-center space-y-3.5">
         <div className="flex items-center justify-center gap-3">
-          <DiyaLamp size={24} />
-          <p className="font-semibold text-slate-200 text-sm">
-            Made with <span className="text-amber-400 animate-pulse">🧡</span> by Monkhood Club
+          <LotusIcon className="w-6 h-4 text-[#C6A15B]" />
+          <p className="font-editorial text-2xl sm:text-3xl font-bold gold-text-gradient">
+            Monkhood Club
           </p>
-          <DiyaLamp size={24} />
+          <LotusIcon className="w-6 h-4 text-[#C6A15B]" />
         </div>
 
-        <p className="text-[11px] text-amber-400/80 font-light tracking-wider">
-          Grand Festive Season Edition • Festival of Lights Celebration • Monkhood
+        <p className="text-sm text-[#F0DCA6]/88 tracking-[0.08em]">
+          {CAMPAIGN.tagline}
+        </p>
+
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-[13px] text-[#A9B8A5]"
+        >
+          <a href="#pricing-section" className="hover:text-[#F0DCA6] transition-colors">
+            Yearly Membership
+          </a>
+          <a href="#access-guide-section" className="hover:text-[#F0DCA6] transition-colors">
+            How to Access
+          </a>
+          <a href="#app-showcase-section" className="hover:text-[#F0DCA6] transition-colors">
+            App
+          </a>
+          <a href="#help-section" className="hover:text-[#F0DCA6] transition-colors">
+            Support
+          </a>
+        </nav>
+
+        <p className="pt-4 border-t border-[#C6A15B]/20 text-[11.5px] text-[#A9B8A5]/85 tracking-wide">
+          © 2027 Monkhood Club. All Rights Reserved.
         </p>
       </div>
     </footer>

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Smartphone, Mail, Users, ArrowRight } from 'lucide-react';
-import { DiyaLamp } from './FestiveLightsHeader';
 
 interface Step {
   number: string;
@@ -8,36 +7,36 @@ interface Step {
   description: string;
   actionText: string;
   icon: React.ComponentType<{ className?: string }>;
-  badge: string;
+  kicker: string;
 }
 
 const steps: Step[] = [
   {
     number: '01',
-    title: 'Activate your Subscription',
+    title: 'Activate Your Membership',
     description:
-      'Click on "Join Yearly" or "Join Monthly" to complete your secure registration (UPI, Cards, Net Banking, etc.).',
+      'Click on "Claim Your New Year Offer" to complete your secure ₹399 yearly registration (UPI, Cards, Net Banking, etc.).',
     actionText: 'Instant Membership Setup',
     icon: Smartphone,
-    badge: 'Instant Setup',
+    kicker: 'Step 1 · Instant Setup',
   },
   {
     number: '02',
-    title: 'Check WhatsApp & Mail',
+    title: 'Check WhatsApp & Email',
     description:
       'You will receive an instant confirmation message on your registered WhatsApp and Email with the App Download link.',
     actionText: 'Get App Download Link',
     icon: Mail,
-    badge: 'Email & WhatsApp',
+    kicker: 'Step 2 · Email & WhatsApp',
   },
   {
     number: '03',
     title: 'Join Private Community',
     description:
-      'Join the private WhatsApp community where you will get direct private messages and daily live sangha updates.',
+      'Join the private WhatsApp community where you will get direct messages and daily live sangha session updates.',
     actionText: 'Access Sangha Circle',
     icon: Users,
-    badge: 'Direct Access',
+    kicker: 'Step 3 · Direct Access',
   },
 ];
 
@@ -45,62 +44,60 @@ export const AccessGuideSection: React.FC = () => {
   return (
     <section
       id="access-guide-section"
-      className="py-10 sm:py-16 px-3 sm:px-6 lg:px-8 max-w-5xl mx-auto z-10 relative scroll-mt-6"
+      className="section-scrim backdrop-blur-[2px] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-20"
       aria-label="How to Access Monkhood Club"
     >
-      <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-        <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/15 via-yellow-400/20 to-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-bold tracking-wider uppercase mb-3 backdrop-blur-md shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-          <span>Simple Onboarding</span>
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <p className="text-xs sm:text-[13px] font-bold tracking-[0.22em] uppercase text-[#FFE494] mb-3">
+            Simple Onboarding
+          </p>
+          <h2 className="font-editorial text-[clamp(2.1rem,4vw,3.25rem)] font-bold leading-[1.12] heading-champagne text-balance">
+            How to Access Monkhood Club
+          </h2>
+          <p className="mt-3.5 text-[15.5px] sm:text-base text-[#F5EFE2] leading-[1.68] font-medium">
+            Follow these 3 simple steps right after activating your yearly membership to step into your daily digital sangha.
+          </p>
         </div>
-        <h2 className="font-cinzel text-2xl sm:text-4xl font-black tracking-wide text-white mb-2 sm:mb-3 gold-text-gradient drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-          How to Access Monkhood Club
-        </h2>
-        <p className="text-xs sm:text-base text-slate-300 font-light leading-relaxed">
-          Follow these 3 simple steps right after activating your membership to step into your daily digital sangha.
-        </p>
-      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7 relative">
-        {steps.map((step, idx) => {
-          const Icon = step.icon;
-          return (
-            <div
-              key={idx}
-              id={`access-step-card-${idx + 1}`}
-              className="relative group rounded-3xl p-6 sm:p-8 bg-gradient-to-b from-[#220738]/90 via-[#180428]/95 to-[#10021c] border-2 border-amber-500/40 hover:border-amber-400/80 backdrop-blur-xl festive-card-glow transition-all duration-300 flex flex-col justify-between hover:scale-[1.01]"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/30 to-amber-600/15 border border-amber-400/50 flex items-center justify-center text-amber-300 shadow-[0_0_20px_rgba(245,158,11,0.25)] group-hover:scale-105 group-hover:border-amber-300 transition-all duration-300">
-                    <Icon className="w-6 h-6 text-amber-300" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-7">
+          {steps.map((step, idx) => {
+            const Icon = step.icon;
+            return (
+              <div
+                key={step.number}
+                id={`access-step-card-${idx + 1}`}
+                className="group rounded-3xl p-6 sm:p-8 emerald-card-surface border border-[#E6BD68]/60 hover:border-[#FFF4D1]/90 emerald-card-glow transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-13 h-13 rounded-2xl bg-[#124539] border border-[#E6BD68] flex items-center justify-center shadow-[0_0_24px_rgba(230,189,104,0.34)] group-hover:scale-105 transition-transform">
+                      <Icon className="w-6.5 h-6.5 text-[#FFF4D1]" />
+                    </div>
+                    <span className="font-editorial text-4xl font-bold text-[#FFE494]/85 group-hover:text-[#FFF6D6] transition-colors tabular-nums-lining">
+                      {step.number}
+                    </span>
                   </div>
-                  <span className="font-cinzel text-3xl font-black text-amber-400/40 group-hover:text-amber-300/60 transition-colors">
-                    {step.number}
-                  </span>
-                </div>
 
-                <div className="mb-2.5">
-                  <span className="inline-block text-[10px] uppercase font-bold tracking-widest text-amber-300 bg-amber-400/15 px-3 py-0.5 rounded-full border border-amber-400/30 mb-2">
-                    Step {idx + 1} • {step.badge}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 tracking-wide font-cinzel">
+                  <p className="text-[11.5px] font-bold tracking-[0.16em] uppercase text-[#FFE494] mb-1.5">
+                    {step.kicker}
+                  </p>
+                  <h3 className="font-editorial text-2xl sm:text-[26px] font-bold text-[#FFFDF7] mb-2.5 leading-snug">
                     {step.title}
                   </h3>
+                  <p className="text-[14.5px] sm:text-[15px] text-[#F5EFE2]/92 leading-[1.68] mb-6">
+                    {step.description}
+                  </p>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-light mb-6 whitespace-pre-line">
-                  {step.description}
-                </p>
+                <div className="pt-4 border-t border-[#E6BD68]/35 flex items-center justify-between text-xs sm:text-[13px] font-bold text-[#FFE494]">
+                  <span>{step.actionText}</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1.5" />
+                </div>
               </div>
-
-              <div className="pt-4 border-t border-amber-500/20 flex items-center justify-between text-xs text-amber-300 font-semibold">
-                <span>{step.actionText}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </section>
   );

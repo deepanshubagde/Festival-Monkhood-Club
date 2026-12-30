@@ -1,103 +1,195 @@
-import React, { useEffect } from 'react';
-import { DiyaLamp } from './FestiveLightsHeader';
-
-const BANNER_REDIRECT_URL = 'https://join.monkhood.in/';
-
-const triggerHaptic = () => {
-  try {
-    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
-      navigator.vibrate(12);
-    }
-  } catch {
-    // Ignore unsupported
-  }
-};
-
-const prefetchUrl = (url: string) => {
-  try {
-    const link = document.createElement('link');
-    link.rel = 'prefetch';
-    link.href = url;
-    link.as = 'document';
-    document.head.appendChild(link);
-  } catch {
-    // Ignore
-  }
-};
+import React, { useEffect, useState } from 'react';
+import { CAMPAIGN, prefetchCheckout, triggerHaptic } from '../config/campaign';
+import { LotusDivider, LotusIcon } from './LotusMotif';
 
 export const HeroBanner: React.FC = () => {
+  const [imgFailed, setImgFailed] = useState(false);
+
   useEffect(() => {
-    prefetchUrl(BANNER_REDIRECT_URL);
+    prefetchCheckout();
   }, []);
 
   return (
     <section
       id="hero-banner"
-      className="relative pt-2 sm:pt-4 pb-2 sm:pb-4 px-3 sm:px-6 lg:px-8 max-w-6xl mx-auto z-10"
-      aria-label="Monkhood Club Festive Season Offer Banner"
+      className="relative pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-18 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto z-10"
+      aria-label="Monkhood Club New Year 2027 Special Offer"
     >
-      {/* Deep Royal Purple & Amber Glow Halos Behind Banner */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-5xl h-[350px] sm:h-[480px] bg-gradient-to-r from-amber-500/25 via-[#68198f]/40 to-amber-600/20 blur-[100px] sm:blur-[130px] pointer-events-none -z-10 rounded-full" />
+      {/* Rich Emerald & Champagne-Gold Ambient Halo Behind Hero */}
+      <div
+        className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-5xl h-[400px] sm:h-[560px] bg-[radial-gradient(ellipse_at_center,rgba(220,188,118,0.24)_0%,rgba(18,74,60,0.4)_45%,transparent_75%)] blur-[95px] pointer-events-none -z-10"
+        aria-hidden="true"
+      />
 
-      {/* Main Banner Container with Ornate Golden Border & Clickable Link */}
-      <div className="relative group rounded-2xl sm:rounded-3xl p-1 sm:p-1.5 bg-gradient-to-b from-amber-400/80 via-[#8022a8]/50 to-amber-500/80 shadow-[0_10px_60px_rgba(0,0,0,0.95),0_0_50px_rgba(245,158,11,0.35)] border-2 border-amber-400/70 overflow-visible transition-all hover:border-yellow-300">
-        {/* Animated Golden Rim Aura */}
-        <div className="absolute -inset-1 bg-gradient-to-r from-amber-400/40 via-yellow-300/50 to-amber-500/40 blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 -z-10 pointer-events-none rounded-3xl" />
+      {/* Brand Eyebrow */}
+      <div className="text-center mb-6 sm:mb-8">
+        <div className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-2 rounded-full bg-[#06211A]/95 border border-[#C6A15B]/75 shadow-[0_0_24px_rgba(198,161,91,0.28)]">
+          <LotusIcon className="w-4 h-3 sm:w-5 sm:h-3.5 text-[#FFE494] flex-shrink-0" />
+          <span className="text-[10.5px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#FFF1C2] whitespace-nowrap">
+            Monkhood Club · New Year 2027
+          </span>
+          <LotusIcon className="w-4 h-3 sm:w-5 sm:h-3.5 text-[#FFE494] flex-shrink-0" />
+        </div>
+      </div>
 
-        {/* Inner Card Frame - Wrapped in interactive link for instant fast redirection */}
+      {/* Spacious, Breathable & Clearly Highlighted Campaign Headline */}
+      <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10 px-1">
+        <h1 className="font-editorial font-bold flex flex-col items-center">
+          <span className="text-[clamp(1.25rem,2.4vw,1.7rem)] font-semibold uppercase tracking-[0.22em] text-[#F5EFE0] leading-[1.35] mb-2.5 sm:mb-3">
+            New Year.
+          </span>
+
+          <span className="relative inline-block text-[clamp(1.95rem,4.1vw,3.15rem)] font-bold uppercase tracking-[0.09em] highlight-gold leading-[1.2] mb-3.5 sm:mb-4 pb-2">
+            New Intentions.
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2/3 h-[2px] bg-gradient-to-r from-transparent via-[#FFE494] to-transparent"
+            />
+          </span>
+
+          <span className="text-[clamp(1.75rem,3.9vw,3.25rem)] font-bold uppercase tracking-[0.055em] heading-champagne leading-[1.2] text-balance max-w-3xl">
+            A New Beginning Within.
+          </span>
+        </h1>
+
+        <p className="mt-5 sm:mt-6 text-[15px] sm:text-base lg:text-[17px] leading-[1.7] text-[#F5EFE2]/92 max-w-2xl mx-auto">
+          Discover mindfulness, Buddhist wisdom, daily meditation, and meaningful personal transformation inside Monkhood Club.
+        </p>
+      </div>
+
+      {/* Ornate Double-Rimmed Golden Frame Around Exact Uploaded Banner */}
+      <div className="relative max-w-5xl mx-auto">
+        <div
+          className="absolute -inset-1.5 sm:-inset-2 rounded-[22px] sm:rounded-[34px] bg-gradient-to-r from-[#C6A15B]/35 via-[#F0DCA6]/42 to-[#C6A15B]/35 blur-xl opacity-75 pointer-events-none -z-10"
+          aria-hidden="true"
+        />
+
         <a
           id="hero-banner-link"
-          href={BANNER_REDIRECT_URL}
+          href={CAMPAIGN.checkoutUrl}
           target="_self"
           rel="noopener"
-          aria-label="Join Monkhood Club - Click to explore regular pricing"
+          aria-label="Claim Monkhood Club New Year 2027 Special Offer — Yearly Membership ₹399"
+          onPointerEnter={() => prefetchCheckout()}
           onPointerDown={e => {
             e.currentTarget.setAttribute('data-active', 'true');
             triggerHaptic();
-            prefetchUrl(BANNER_REDIRECT_URL);
+            prefetchCheckout();
           }}
           onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
           onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
           onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
-          onTouchStart={e => {
-            e.currentTarget.setAttribute('data-active', 'true');
-            triggerHaptic();
-            prefetchUrl(BANNER_REDIRECT_URL);
-          }}
-          onTouchEnd={e => e.currentTarget.removeAttribute('data-active')}
-          onTouchCancel={e => e.currentTarget.removeAttribute('data-active')}
-          onPointerEnter={() => prefetchUrl(BANNER_REDIRECT_URL)}
-          className="relative block rounded-[16px] sm:rounded-[22px] overflow-hidden bg-[#160424] cursor-pointer tap-instant select-none transition-transform duration-300 group-hover:brightness-105 active:scale-[0.99]"
+          className="group relative block rounded-[18px] sm:rounded-[30px] p-[3.5px] sm:p-[6px] bg-gradient-to-br from-[#F4E3B4] via-[#C6A15B] to-[#8F6B29] shadow-[0_20px_65px_rgba(0,0,0,0.9),0_0_50px_rgba(198,161,91,0.34)] transition-transform duration-300 hover:-translate-y-0.5 active:translate-y-0"
         >
-          <picture>
-            <source srcSet="/assets/aistudio/Festive_Season_Offer_Thank_You_49bd9c7c.webp" type="image/webp" />
-            <img
-              id="hero-banner-image"
-              src="/assets/aistudio/Festive_Season_Offer_Thank_You_49bd9c7c.png"
-              alt="Thank You! For Taking Part in Our Festive Season Special Offer. This Offer is Now Officially Ended. Join Us with Our Regular Prices - Click to Join."
-              width={1672}
-              height={941}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              className="w-full h-auto object-cover object-center max-h-[680px] rounded-[16px] sm:rounded-[22px] transition-transform duration-700 group-hover:scale-[1.01] shadow-2xl block"
+          <div className="relative rounded-[14.5px] sm:rounded-[24px] overflow-hidden bg-[#06211A] ring-1 ring-inset ring-[#FAF0CE]/35 aspect-[1670/942]">
+            {!imgFailed ? (
+              <picture>
+                <source srcSet={CAMPAIGN.bannerWebp} type="image/webp" />
+                <img
+                  id="hero-banner-image"
+                  src={CAMPAIGN.bannerPng}
+                  alt={CAMPAIGN.bannerAlt}
+                  width={1670}
+                  height={942}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgFailed(true)}
+                  className="w-full h-full object-contain block"
+                />
+              </picture>
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#0B3028] text-[#FFF9EF]">
+                <p className="font-editorial text-3xl sm:text-5xl font-bold heading-champagne">
+                  New Year 2027 Special Offer
+                </p>
+                <p className="mt-3 text-lg sm:text-2xl tabular-nums-lining">
+                  Flat 20% Off Yearly Membership ·{' '}
+                  <del className="opacity-70 mr-2">{CAMPAIGN.originalPrice}</del>
+                  <strong className="price-399-highlight">{CAMPAIGN.offerPrice}</strong>
+                </p>
+              </div>
+            )}
+
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/14 to-transparent opacity-0 group-hover:opacity-100 group-hover:animate-shimmer pointer-events-none"
             />
-          </picture>
-
-          {/* Vignette Overlay at the Edges for Cinematic Polish */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#10031c]/60 via-transparent to-transparent pointer-events-none" />
-
-          {/* Subtle click indicator shimmer on hover */}
-          <span className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 opacity-0 group-hover:opacity-100 group-hover:animate-shimmer pointer-events-none" />
+          </div>
         </a>
 
-        {/* Lower Left & Lower Right Decorative Diya Accents */}
-        <div className="absolute -bottom-3 sm:-bottom-4 left-4 sm:left-8 z-20 pointer-events-none">
-          <DiyaLamp size={32} />
+        <div
+          className="hidden sm:flex absolute -bottom-4 left-8 w-10 h-10 rounded-full bg-[#07231C] border border-[#F0DCA6]/80 items-center justify-center shadow-[0_0_20px_rgba(198,161,91,0.5)] pointer-events-none"
+          aria-hidden="true"
+        >
+          <LotusIcon className="w-6 h-4 text-[#FFE494]" />
         </div>
-        <div className="absolute -bottom-3 sm:-bottom-4 right-4 sm:right-8 z-20 pointer-events-none">
-          <DiyaLamp size={32} />
+        <div
+          className="hidden sm:flex absolute -bottom-4 right-8 w-10 h-10 rounded-full bg-[#07231C] border border-[#F0DCA6]/80 items-center justify-center shadow-[0_0_20px_rgba(198,161,91,0.5)] pointer-events-none"
+          aria-hidden="true"
+        >
+          <LotusIcon className="w-6 h-4 text-[#FFE494]" />
         </div>
+      </div>
+
+      {/* Ultra-Clear High-Contrast ₹399 Offer Strip & Primary CTA */}
+      <div className="mt-8 sm:mt-11 text-center max-w-2xl mx-auto">
+        <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5 px-7 sm:px-10 py-5 rounded-3xl bg-[#041813]/96 border-2 border-[#E6BD68]/80 shadow-[0_18px_48px_rgba(0,0,0,0.85),0_0_38px_rgba(230,189,104,0.28)] mb-6 sm:mb-7">
+          <div className="text-center sm:text-left">
+            <p className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-[#FFE494]">
+              New Year 2027 Special Offer
+            </p>
+            <p className="text-xs sm:text-[13px] font-semibold text-[#F5EFE2]/88 mt-0.5">
+              Flat 20% Off · Yearly Membership
+            </p>
+          </div>
+
+          <span className="hidden sm:block w-px h-10 bg-[#C6A15B]/45" aria-hidden="true" />
+
+          <div className="flex items-baseline gap-3 tabular-nums-lining">
+            <del className="font-price text-2xl sm:text-3xl font-semibold text-[#C8D4C5] decoration-[#F06D54] decoration-[2.5px]">
+              {CAMPAIGN.originalPrice}
+            </del>
+            <span className="font-price text-5xl sm:text-6xl font-bold price-399-highlight leading-none">
+              {CAMPAIGN.offerPrice}
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center">
+          <a
+            id="hero-primary-cta"
+            href={CAMPAIGN.checkoutUrl}
+            target="_self"
+            rel="noopener"
+            aria-label="Claim Your Offer — Yearly Membership ₹399"
+            onPointerEnter={() => prefetchCheckout()}
+            onPointerDown={e => {
+              e.currentTarget.setAttribute('data-active', 'true');
+              triggerHaptic();
+              prefetchCheckout();
+            }}
+            onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
+            onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
+            onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
+            className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[260px] px-9 sm:px-12 py-4 rounded-full text-sm sm:text-[15px] font-extrabold tracking-[0.12em] uppercase leading-none min-h-[54px] sm:min-h-[58px] whitespace-nowrap"
+          >
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-shimmer pointer-events-none"
+            />
+            <span className="relative z-10 flex items-center justify-center w-full text-center">
+              Claim Your Offer
+            </span>
+          </a>
+
+          <p className="mt-3.5 text-xs sm:text-sm text-[#FFE494]/92 font-semibold tracking-wide">
+            Limited seats at {CAMPAIGN.offerPrice} · Limited time only
+          </p>
+        </div>
+
+        <LotusDivider tone="ivory" className="mt-9 sm:mt-11" />
       </div>
     </section>
   );
