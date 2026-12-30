@@ -103,7 +103,7 @@ export const CampaignPopups: React.FC = () => {
           : 'opacity-0 -translate-x-2 translate-y-2 pointer-events-none'
       }`}
     >
-      <div className="flex items-center gap-3 sm:gap-3.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-[20px] bg-[#041813]/97 border-[1.5px] border-[#E6BD68] shadow-[0_14px_38px_rgba(0,0,0,0.9),0_0_24px_rgba(230,189,104,0.3)] backdrop-blur-xl">
+      <div className="flex items-center gap-3 sm:gap-3.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-[20px] bg-[#041813]/98 border-[1.5px] border-[#E6BD68] shadow-[0_14px_38px_rgba(0,0,0,0.9),0_0_24px_rgba(230,189,104,0.3)]">
         {/* Glowing Gold Initials Circle */}
         <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-[#FFE07D] via-[#F6C445] to-[#DC9E18] ring-[1.5px] ring-[#FFF8E1]/95 text-[#051813] text-[15px] sm:text-base font-extrabold tracking-tight flex items-center justify-center flex-shrink-0 shadow-[0_0_18px_rgba(246,196,69,0.5)]">
           {current.initials}

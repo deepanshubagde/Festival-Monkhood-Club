@@ -25,35 +25,35 @@ const tabs: AppTab[] = [
     title: 'Sangha Community Feed & Live Zoom Sessions',
     subtitle: 'Weekly Sunday live gatherings and monthly course releases in one calm space',
     tabName: 'Feed',
-    fallbackFile: '/assets/1-Ifh3S0Q1.jpeg',
+    fallbackFile: '/assets/1-Ifh3S0Q1.webp',
   },
   {
     id: 'courses-1',
     title: 'Mindful Transformation & Meditation Vault',
     subtitle: 'Featuring Rahul Dongre & Deepanshu Bagde masterclasses',
     tabName: 'Courses (Vol. 1)',
-    fallbackFile: '/assets/2-CTUCHkOa.jpeg',
+    fallbackFile: '/assets/2-CTUCHkOa.webp',
   },
   {
     id: 'courses-2',
     title: 'Sunday Live Vault & Jataka Wisdom',
     subtitle: 'Recorded 10 AM sessions & Dr. Jasbir Chawala wisdom series',
     tabName: 'Courses (Vol. 2)',
-    fallbackFile: '/assets/3-MQObgK1L.jpeg',
+    fallbackFile: '/assets/3-MQObgK1L.webp',
   },
   {
     id: 'courses-3',
     title: 'Psychosomatic Healing & Mindful Mastery',
     subtitle: 'Deepanshu Bagde & Dr. Sujit Bodhi ancient healing series',
     tabName: 'Courses (Vol. 3)',
-    fallbackFile: '/assets/4-CCaxXfLy.jpeg',
+    fallbackFile: '/assets/4-CCaxXfLy.webp',
   },
   {
     id: 'messages',
     title: 'Real-Time Communities & Live Rooms',
     subtitle: 'Connected sangha rooms with live broadcast updates and discussions',
     tabName: 'Messages',
-    fallbackFile: '/assets/5-C2OjgkJp.jpeg',
+    fallbackFile: '/assets/5-C2OjgkJp.webp',
   },
 ];
 
@@ -64,13 +64,6 @@ export const AppShowcaseSection: React.FC = () => {
   const [imageErrors, setImageErrors] = useState<Record<number, boolean>>({});
 
   const count = tabs.length;
-
-  useEffect(() => {
-    tabs.forEach(tab => {
-      const img = new Image();
-      img.src = tab.fallbackFile;
-    });
-  }, []);
 
   const goNext = useCallback(() => {
     setActiveIndex(prev => (prev + 1) % count);
@@ -108,13 +101,13 @@ export const AppShowcaseSection: React.FC = () => {
   return (
     <section
       id="app-showcase-section"
-      className="section-scrim backdrop-blur-[2px] relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 z-10 overflow-hidden scroll-mt-20"
+      className="section-scrim relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 z-10 overflow-hidden scroll-mt-20"
       aria-label="Monkhood Club Mobile App Showcase"
     >
       <div className="max-w-6xl mx-auto relative">
         {/* Warm Gold & Teal Aura Behind Phone Frame */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[640px] bg-[radial-gradient(ellipse_at_center,rgba(198,161,91,0.18)_0%,rgba(14,74,66,0.28)_50%,transparent_75%)] blur-[100px] pointer-events-none -z-10"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[680px] bg-[radial-gradient(ellipse_62%_58%_at_50%_50%,rgba(198,161,91,0.18)_0%,rgba(14,74,66,0.28)_46%,transparent_76%)] pointer-events-none -z-10"
           aria-hidden="true"
         />
 
@@ -163,7 +156,7 @@ export const AppShowcaseSection: React.FC = () => {
           type="button"
           onClick={goPrev}
           aria-label="Previous App Screen"
-          className="absolute left-0 sm:left-4 md:left-10 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#092720]/92 border border-[#C6A15B]/65 hover:border-[#FAF0CE] text-[#F0DCA6] flex items-center justify-center backdrop-blur-xl shadow-[0_8px_28px_rgba(0,0,0,0.8),0_0_22px_rgba(198,161,91,0.3)] cursor-pointer transition-transform hover:scale-105"
+          className="absolute left-0 sm:left-4 md:left-10 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#092720]/96 border border-[#C6A15B]/65 hover:border-[#FAF0CE] text-[#F0DCA6] flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.8),0_0_22px_rgba(198,161,91,0.3)] cursor-pointer transition-transform hover:scale-105"
         >
           <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>
@@ -173,7 +166,7 @@ export const AppShowcaseSection: React.FC = () => {
           type="button"
           onClick={goNext}
           aria-label="Next App Screen"
-          className="absolute right-0 sm:right-4 md:right-10 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#092720]/92 border border-[#C6A15B]/65 hover:border-[#FAF0CE] text-[#F0DCA6] flex items-center justify-center backdrop-blur-xl shadow-[0_8px_28px_rgba(0,0,0,0.8),0_0_22px_rgba(198,161,91,0.3)] cursor-pointer transition-transform hover:scale-105"
+          className="absolute right-0 sm:right-4 md:right-10 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#092720]/96 border border-[#C6A15B]/65 hover:border-[#FAF0CE] text-[#F0DCA6] flex items-center justify-center shadow-[0_8px_28px_rgba(0,0,0,0.8),0_0_22px_rgba(198,161,91,0.3)] cursor-pointer transition-transform hover:scale-105"
         >
           <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
         </button>

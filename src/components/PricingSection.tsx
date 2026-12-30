@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Check, ShieldCheck } from 'lucide-react';
 import { CAMPAIGN, prefetchCheckout, triggerHaptic } from '../config/campaign';
 import { LotusDivider, LotusIcon } from './LotusMotif';
@@ -22,9 +22,6 @@ const yearlyFeatures = [
 ];
 
 export const PricingSection: React.FC = () => {
-  useEffect(() => {
-    prefetchCheckout();
-  }, []);
 
   return (
     <section
@@ -34,7 +31,7 @@ export const PricingSection: React.FC = () => {
     >
       {/* Glowing Emerald & Gold Radial Halo Behind Pricing Sanctuary */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-[540px] bg-[radial-gradient(ellipse_at_center,rgba(198,161,91,0.22)_0%,rgba(14,74,66,0.34)_48%,transparent_75%)] blur-[95px] pointer-events-none -z-10"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl h-[620px] bg-[radial-gradient(ellipse_62%_58%_at_50%_50%,rgba(198,161,91,0.2)_0%,rgba(14,74,66,0.34)_44%,transparent_76%)] pointer-events-none -z-10"
         aria-hidden="true"
       />
 

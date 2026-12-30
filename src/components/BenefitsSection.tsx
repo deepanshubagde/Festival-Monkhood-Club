@@ -27,7 +27,7 @@ export const BenefitsSection: React.FC = () => {
   return (
     <section
       id="benefits-section"
-      className="section-scrim backdrop-blur-[2px] relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 z-10 scroll-mt-20"
+      className="section-scrim relative py-14 sm:py-20 px-4 sm:px-6 lg:px-8 z-10 scroll-mt-20"
       aria-label="Membership Highlights and Final Invitation"
     >
       <div className="max-w-5xl mx-auto">

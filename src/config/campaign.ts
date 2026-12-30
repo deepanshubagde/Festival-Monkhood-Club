@@ -8,6 +8,7 @@ export const CAMPAIGN = {
   offerPrice: '₹399',
   discountLabel: 'Flat 20% Off',
   bannerWebp: '/assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d.webp',
+  bannerWebpMobile: '/assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d-mobile.webp',
   bannerPng: '/assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d.png',
   bannerAlt:
     'Monkhood Club New Year 2027 Special Offer: 20% off on Yearly Membership, reduced from ₹499 to ₹399, featuring Buddha, mindfulness books, Vision Board 2027, and mentor Rahul Dongre.',

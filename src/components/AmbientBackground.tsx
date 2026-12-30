@@ -67,95 +67,99 @@ export const AmbientBackground: React.FC = () => {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
+    let animId: number | undefined;
+    let startTimer: number | undefined;
+    let isRunning = false;
+    let cleanupListeners: (() => void) | undefined;
 
-    let animId: number;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-    let lastWidth = width;
+    // Defer ambient particle loop until after first paint so mobile opens instantly
+    startTimer = window.setTimeout(() => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
 
-    const onResize = () => {
-      if (Math.abs(window.innerWidth - lastWidth) > 40) {
-        lastWidth = window.innerWidth;
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-    };
-    window.addEventListener('resize', onResize, { passive: true });
+      const isMobile = window.innerWidth < 640;
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+      let lastWidth = width;
 
-    // Calm floating champagne-gold motes & soft bokeh orbs
-    const count = window.innerWidth < 640 ? 22 : 42;
-    const motes = Array.from({ length: count }, (_, i) => {
-      const isBokeh = i % 6 === 0;
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: isBokeh ? Math.random() * 14 + 7 : Math.random() * 2 + 0.7,
-        alpha: isBokeh ? Math.random() * 0.09 + 0.03 : Math.random() * 0.42 + 0.14,
-        speedY: -(Math.random() * 0.22 + 0.06),
-        speedX: (Math.random() - 0.5) * 0.12,
-        phase: Math.random() * Math.PI * 2,
-        isBokeh,
-        color: i % 3 === 0 ? '#FAF0CE' : i % 3 === 1 ? '#F0DCA6' : '#C6A15B',
-      };
-    });
-
-    let frame = 0;
-    let isRunning = true;
-
-    const render = () => {
-      if (!isRunning) return;
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < count; i++) {
-        const p = motes[i];
-        p.y += p.speedY;
-        p.x += p.speedX;
-        const twinkle = 0.78 + 0.22 * Math.sin(frame * 0.025 + p.phase);
-
-        if (p.y < -25) p.y = height + 25;
-        if (p.x < -25) p.x = width + 25;
-        if (p.x > width + 25) p.x = -25;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        if (p.isBokeh) {
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.radius);
-          grad.addColorStop(0, p.color);
-          grad.addColorStop(1, 'rgba(198,161,91,0)');
-          ctx.fillStyle = grad;
-        } else {
-          ctx.fillStyle = p.color;
+      const onResize = () => {
+        if (Math.abs(window.innerWidth - lastWidth) > 60) {
+          lastWidth = window.innerWidth;
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
         }
-        ctx.globalAlpha = p.alpha * twinkle;
-        ctx.fill();
-      }
+      };
+      window.addEventListener('resize', onResize, { passive: true });
 
-      frame++;
-      animId = requestAnimationFrame(render);
-    };
+      const count = isMobile ? 14 : 32;
+      const motes = Array.from({ length: count }, (_, i) => {
+        const isBokeh = i % 6 === 0;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: isBokeh ? Math.random() * 11 + 6 : Math.random() * 1.9 + 0.7,
+          alpha: isBokeh ? 0.065 : Math.random() * 0.36 + 0.14,
+          speedY: -(Math.random() * 0.25 + 0.08),
+          speedX: (Math.random() - 0.5) * 0.12,
+          phase: Math.random() * Math.PI * 2,
+          color: i % 3 === 0 ? '#FAF0CE' : i % 3 === 1 ? '#F0DCA6' : '#C6A15B',
+        };
+      });
 
-    const handleVisibility = () => {
-      if (document.hidden) {
-        isRunning = false;
-        cancelAnimationFrame(animId);
-      } else if (!isRunning) {
-        isRunning = true;
+      let frame = 0;
+      isRunning = true;
+
+      const render = () => {
+        if (!isRunning) return;
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < count; i++) {
+          const p = motes[i];
+          p.y += p.speedY;
+          p.x += p.speedX;
+          const twinkle = 0.78 + 0.22 * Math.sin(frame * 0.025 + p.phase);
+
+          if (p.y < -20) p.y = height + 20;
+          if (p.x < -20) p.x = width + 20;
+          if (p.x > width + 20) p.x = -20;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.alpha * twinkle;
+          ctx.fill();
+        }
+
+        frame++;
         animId = requestAnimationFrame(render);
-      }
-    };
+      };
 
-    document.addEventListener('visibilitychange', handleVisibility, { passive: true });
-    render();
+      const handleVisibility = () => {
+        if (document.hidden) {
+          isRunning = false;
+          if (animId !== undefined) cancelAnimationFrame(animId);
+        } else if (!isRunning) {
+          isRunning = true;
+          animId = requestAnimationFrame(render);
+        }
+      };
+
+      document.addEventListener('visibilitychange', handleVisibility, { passive: true });
+      cleanupListeners = () => {
+        window.removeEventListener('resize', onResize);
+        document.removeEventListener('visibilitychange', handleVisibility);
+      };
+
+      render();
+    }, 650);
 
     return () => {
+      if (startTimer !== undefined) window.clearTimeout(startTimer);
       isRunning = false;
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', handleVisibility);
-      cancelAnimationFrame(animId);
+      if (animId !== undefined) cancelAnimationFrame(animId);
+      cleanupListeners?.();
     };
   }, []);
 
@@ -165,21 +169,21 @@ export const AmbientBackground: React.FC = () => {
       className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[#051813]"
       aria-hidden="true"
     >
-      {/* Layered Deep Emerald, Dark Teal & Warm Champagne Gold Ambient Lighting */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1400px] h-[680px] bg-gradient-to-b from-[#13463A]/60 via-[#0B3028]/35 to-transparent blur-[110px]" />
-      <div className="absolute top-[28%] -left-40 w-[560px] h-[560px] rounded-full bg-[#C6A15B]/16 blur-[130px]" />
-      <div className="absolute top-[48%] -right-40 w-[580px] h-[580px] rounded-full bg-[#0E4A42]/38 blur-[130px]" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[520px] bg-gradient-to-t from-[#C6A15B]/16 via-[#0B3028]/30 to-transparent blur-[120px]" />
+      {/* Pure GPU-friendly radial gradients — identical lush emerald & gold glow without expensive CSS blur() */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_55%_at_50%_0%,rgba(19,70,58,0.68)_0%,rgba(11,48,40,0.32)_48%,transparent_80%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_6%_34%,rgba(198,161,91,0.16)_0%,transparent_42%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_94%_54%,rgba(14,74,66,0.42)_0%,transparent_44%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_45%_at_50%_100%,rgba(198,161,91,0.15)_0%,rgba(11,48,40,0.28)_45%,transparent_80%)]" />
 
       {/* Subtle Diagonal Champagne Light Beams */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_15%,rgba(240,220,166,0.08)_0%,transparent_48%),radial-gradient(ellipse_at_80%_75%,rgba(198,161,91,0.08)_0%,transparent_48%)]" />
 
-      {/* Floating Golden Motes & Soft Bokeh */}
+      {/* Lightweight Deferred Golden Motes */}
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full opacity-90" />
 
       {/* Rotating Sacred Lotus Mandala */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.18]">
-        <SacredLotusMandala className="w-[460px] h-[460px] sm:w-[740px] sm:h-[740px] lg:w-[960px] lg:h-[960px] animate-spin-slow" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.17]">
+        <SacredLotusMandala className="w-[420px] h-[420px] sm:w-[700px] sm:h-[700px] lg:w-[920px] lg:h-[920px] animate-spin-slow" />
       </div>
     </div>
   );

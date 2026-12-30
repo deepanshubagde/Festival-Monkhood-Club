@@ -6,7 +6,7 @@ export const MainFooter: React.FC = () => {
   return (
     <footer
       id="main-footer"
-      className="relative z-10 border-t border-[#C6A15B]/35 bg-[#03110E]/92 backdrop-blur-md py-12 sm:py-14 pb-28 px-4 sm:px-6 lg:px-8"
+      className="relative z-10 border-t border-[#C6A15B]/35 bg-[#03110E]/96 py-12 sm:py-14 pb-28 px-4 sm:px-6 lg:px-8"
     >
       <div className="max-w-5xl mx-auto text-center space-y-3.5">
         <div className="flex items-center justify-center gap-3">

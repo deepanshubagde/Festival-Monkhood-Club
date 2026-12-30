@@ -103,11 +103,11 @@ export const ExperienceSection: React.FC = () => {
     >
       {/* Subtle Ambient Corner Glows */}
       <div
-        className="absolute -top-24 -right-24 w-[360px] h-[360px] rounded-full bg-[#C6A15B]/16 blur-[100px] pointer-events-none"
+        className="absolute -top-24 -right-24 w-[420px] h-[420px] bg-[radial-gradient(circle,rgba(198,161,91,0.18)_0%,transparent_70%)] pointer-events-none"
         aria-hidden="true"
       />
       <div
-        className="absolute -bottom-24 -left-24 w-[380px] h-[380px] rounded-full bg-[#123C32]/12 blur-[100px] pointer-events-none"
+        className="absolute -bottom-24 -left-24 w-[440px] h-[440px] bg-[radial-gradient(circle,rgba(18,60,50,0.14)_0%,transparent_70%)] pointer-events-none"
         aria-hidden="true"
       />
 

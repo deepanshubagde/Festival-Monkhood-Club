@@ -1,13 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { CAMPAIGN, prefetchCheckout, triggerHaptic } from '../config/campaign';
 import { LotusDivider, LotusIcon } from './LotusMotif';
 
 export const HeroBanner: React.FC = () => {
   const [imgFailed, setImgFailed] = useState(false);
-
-  useEffect(() => {
-    prefetchCheckout();
-  }, []);
 
   return (
     <section
@@ -17,7 +13,7 @@ export const HeroBanner: React.FC = () => {
     >
       {/* Rich Emerald & Champagne-Gold Ambient Halo Behind Hero */}
       <div
-        className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-5xl h-[400px] sm:h-[560px] bg-[radial-gradient(ellipse_at_center,rgba(220,188,118,0.24)_0%,rgba(18,74,60,0.4)_45%,transparent_75%)] blur-[95px] pointer-events-none -z-10"
+        className="absolute top-[42%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-5xl h-[440px] sm:h-[620px] bg-[radial-gradient(ellipse_62%_58%_at_50%_50%,rgba(220,188,118,0.22)_0%,rgba(18,74,60,0.38)_42%,transparent_76%)] pointer-events-none -z-10"
         aria-hidden="true"
       />
 
@@ -60,7 +56,7 @@ export const HeroBanner: React.FC = () => {
       {/* Ornate Double-Rimmed Golden Frame Around Exact Uploaded Banner */}
       <div className="relative max-w-5xl mx-auto">
         <div
-          className="absolute -inset-1.5 sm:-inset-2 rounded-[22px] sm:rounded-[34px] bg-gradient-to-r from-[#C6A15B]/35 via-[#F0DCA6]/42 to-[#C6A15B]/35 blur-xl opacity-75 pointer-events-none -z-10"
+          className="absolute -inset-6 sm:-inset-10 rounded-[36px] bg-[radial-gradient(ellipse_at_center,rgba(220,188,118,0.28)_0%,rgba(198,161,91,0.12)_50%,transparent_75%)] pointer-events-none -z-10"
           aria-hidden="true"
         />
 
@@ -84,10 +80,14 @@ export const HeroBanner: React.FC = () => {
           <div className="relative rounded-[14.5px] sm:rounded-[24px] overflow-hidden bg-[#06211A] ring-1 ring-inset ring-[#FAF0CE]/35 aspect-[1670/942]">
             {!imgFailed ? (
               <picture>
-                <source srcSet={CAMPAIGN.bannerWebp} type="image/webp" />
+                <source
+                  srcSet={`${CAMPAIGN.bannerWebpMobile} 840w, ${CAMPAIGN.bannerWebp} 1670w`}
+                  sizes="(max-width: 640px) 100vw, 1024px"
+                  type="image/webp"
+                />
                 <img
                   id="hero-banner-image"
-                  src={CAMPAIGN.bannerPng}
+                  src={CAMPAIGN.bannerWebpMobile}
                   alt={CAMPAIGN.bannerAlt}
                   width={1670}
                   height={942}

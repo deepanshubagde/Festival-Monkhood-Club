@@ -44,7 +44,7 @@ export const AccessGuideSection: React.FC = () => {
   return (
     <section
       id="access-guide-section"
-      className="section-scrim backdrop-blur-[2px] py-14 sm:py-20 px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-20"
+      className="section-scrim py-14 sm:py-20 px-4 sm:px-6 lg:px-8 relative z-10 scroll-mt-20"
       aria-label="How to Access Monkhood Club"
     >
       <div className="max-w-5xl mx-auto">

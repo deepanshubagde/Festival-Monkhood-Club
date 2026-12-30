@@ -1,11 +1,9 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" style="background-color:#051813">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/webp" href="/logo-sm.webp" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/logo-sm.webp" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/logo-sm.webp" />
-    <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
 
@@ -42,28 +40,35 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=no" />
 
-    <!-- Checkout DNS Prefetch & Preconnect for Fast Redirect -->
+    <!-- Fast Checkout Connection (without competing with initial page load) -->
     <link rel="dns-prefetch" href="https://learn.monkhoodclub.com" />
     <link rel="preconnect" href="https://learn.monkhoodclub.com" crossorigin />
-    <link rel="prefetch" href="https://learn.monkhoodclub.com/web/checkout/6aed9b9c4b766e72f6352cc9" as="document" />
 
-    <!-- Editorial Serif & Clean Sans Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Preload New Year 2027 Hero Banner (Optimized WebP) -->
+    <!-- Responsive Preload for Hero Banner (iPhone/Android loads tiny 60 KB WebP) -->
     <link
       rel="preload"
       as="image"
-      href="/assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d.webp"
       type="image/webp"
       fetchpriority="high"
+      imagesrcset="/assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d-mobile.webp 840w, /assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d.webp 1670w"
+      imagesizes="(max-width: 640px) 100vw, 1024px"
     />
-    <link rel="preload" as="image" href="/logo-sm.webp" type="image/webp" />
+
+    <!-- Non-Blocking Fonts: instant text paint on first click, smooth font swap -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap"
+      />
+    </noscript>
 
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
@@ -87,7 +92,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#051813] text-[#F7F1E5] antialiased overflow-x-hidden selection:bg-[#C6A15B]/40 selection:text-[#FFF9EF]">
+  <body class="bg-[#051813] text-[#F7F1E5] antialiased overflow-x-clip selection:bg-[#C6A15B]/40 selection:text-[#FFF9EF]" style="background-color:#051813;margin:0">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
