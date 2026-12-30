@@ -1,34 +1,16 @@
-import React, { lazy, Suspense } from 'react';
+import React from 'react';
 import { TopNavbar } from './components/TopNavbar';
 import { AmbientBackground } from './components/AmbientBackground';
 import { HeroBanner } from './components/HeroBanner';
+import { ExperienceSection } from './components/ExperienceSection';
+import { PricingSection } from './components/PricingSection';
+import { AccessGuideSection } from './components/AccessGuideSection';
+import { AppShowcaseSection } from './components/AppShowcaseSection';
+import { BenefitsSection } from './components/BenefitsSection';
+import { HelpSection } from './components/HelpSection';
+import { MainFooter } from './components/MainFooter';
+import { CampaignPopups } from './components/CampaignPopups';
 import { StickyMobileCTA } from './components/StickyMobileCTA';
-
-// Code-split below-the-fold sections & delayed pop-ups so first load on iPhone/Android opens instantly
-const ExperienceSection = lazy(() =>
-  import('./components/ExperienceSection').then(m => ({ default: m.ExperienceSection }))
-);
-const PricingSection = lazy(() =>
-  import('./components/PricingSection').then(m => ({ default: m.PricingSection }))
-);
-const AccessGuideSection = lazy(() =>
-  import('./components/AccessGuideSection').then(m => ({ default: m.AccessGuideSection }))
-);
-const AppShowcaseSection = lazy(() =>
-  import('./components/AppShowcaseSection').then(m => ({ default: m.AppShowcaseSection }))
-);
-const BenefitsSection = lazy(() =>
-  import('./components/BenefitsSection').then(m => ({ default: m.BenefitsSection }))
-);
-const HelpSection = lazy(() =>
-  import('./components/HelpSection').then(m => ({ default: m.HelpSection }))
-);
-const MainFooter = lazy(() =>
-  import('./components/MainFooter').then(m => ({ default: m.MainFooter }))
-);
-const CampaignPopups = lazy(() =>
-  import('./components/CampaignPopups').then(m => ({ default: m.CampaignPopups }))
-);
 
 export default function App() {
   return (
@@ -44,23 +26,17 @@ export default function App() {
 
       {/* Main Campaign Flow */}
       <main className="relative z-10">
-        {/* Eager Above-the-Fold Hero Section (Instant First Paint) */}
         <HeroBanner />
-
-        <Suspense fallback={<div className="min-h-[400px]" aria-hidden="true" />}>
-          <ExperienceSection />
-          <PricingSection />
-          <AccessGuideSection />
-          <AppShowcaseSection />
-          <BenefitsSection />
-          <HelpSection />
-        </Suspense>
+        <ExperienceSection />
+        <PricingSection />
+        <AccessGuideSection />
+        <AppShowcaseSection />
+        <BenefitsSection />
+        <HelpSection />
       </main>
 
-      <Suspense fallback={null}>
-        <MainFooter />
-        <CampaignPopups />
-      </Suspense>
+      <MainFooter />
+      <CampaignPopups />
 
       {/* Permanently Fixed Bottom Checkout Bar (Always Visible) */}
       <StickyMobileCTA />

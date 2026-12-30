@@ -40,21 +40,22 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="format-detection" content="telephone=no" />
 
-    <!-- Fast Checkout Connection (without competing with initial page load) -->
+    <!-- Fast Checkout Connection -->
     <link rel="dns-prefetch" href="https://learn.monkhoodclub.com" />
     <link rel="preconnect" href="https://learn.monkhoodclub.com" crossorigin />
 
-    <!-- Responsive Preload for Hero Banner (iPhone/Android loads tiny 60 KB WebP) -->
+    <!-- Responsive Preload for Hero Banner (60 KB WebP on mobile) -->
     <link
       rel="preload"
       as="image"
+      href="/assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d-mobile.webp"
       type="image/webp"
       fetchpriority="high"
       imagesrcset="/assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d-mobile.webp 840w, /assets/aistudio/Monkhood_Club_New_Year_Offer_c4ce569d.webp 1670w"
       imagesizes="(max-width: 640px) 100vw, 1024px"
     />
 
-    <!-- Non-Blocking Fonts: instant text paint on first click, smooth font swap -->
+    <!-- Non-Blocking Fonts: instant text paint on first click -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -92,8 +93,19 @@
       }
     </script>
   </head>
-  <body class="bg-[#051813] text-[#F7F1E5] antialiased overflow-x-clip selection:bg-[#C6A15B]/40 selection:text-[#FFF9EF]" style="background-color:#051813;margin:0">
-    <div id="root"></div>
+  <body class="bg-[#051813] text-[#F7F1E5] antialiased overflow-x-clip selection:bg-[#C6A15B]/40 selection:text-[#FFF9EF]" style="background-color:#051813;color:#F7F1E5;margin:0">
+    <div id="root">
+      <!-- Instant first-paint placeholder (replaced immediately when app mounts) -->
+      <div style="min-height:100vh;background:#051813;color:#FFF6D6;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;padding:56px 16px 32px;text-align:center;">
+        <div style="position:fixed;top:0;left:0;right:0;background:linear-gradient(90deg,#041511,#134A3E,#041511);border-bottom:1px solid #E6BD68;padding:10px 12px;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#FFE494;">
+          ✨ NEW YEAR 2027 – 20% OFF · LIMITED SEATS · LIMITED TIME ONLY!
+        </div>
+        <p style="margin-top:24px;font-size:12px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#FFE494;">Monkhood Club · New Year 2027</p>
+        <h1 style="margin:14px 0 8px;font-family:Georgia,serif;font-size:28px;line-height:1.25;color:#FFF4D1;">New Year. New Intentions.<br />A New Beginning Within.</h1>
+        <p style="margin:12px 0 18px;font-size:15px;color:#F5EFE2;">Yearly Membership · <del style="opacity:0.7">₹499</del> <strong style="color:#FFF6D6;font-size:22px;">₹399</strong></p>
+        <a href="https://learn.monkhoodclub.com/web/checkout/6aed9b9c4b766e72f6352cc9" style="display:inline-block;padding:14px 36px;border-radius:9999px;background:linear-gradient(135deg,#FBF0C9,#D4A951);color:#051B15;font-weight:800;font-size:13px;letter-spacing:0.11em;text-transform:uppercase;text-decoration:none;border:2px solid #FFF7DF;">Claim Your Offer</a>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
