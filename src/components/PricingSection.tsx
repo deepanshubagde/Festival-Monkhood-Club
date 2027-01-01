@@ -26,7 +26,7 @@ export const PricingSection: React.FC = () => {
   return (
     <section
       id="pricing-section"
-      className="relative py-16 sm:py-22 lg:py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto z-10 scroll-mt-20"
+      className="relative py-10 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto z-10 scroll-mt-20"
       aria-label="Monkhood Club Yearly Membership — New Year 2027 Special Offer"
     >
       {/* Glowing Emerald & Gold Radial Halo Behind Pricing Sanctuary */}
@@ -36,15 +36,15 @@ export const PricingSection: React.FC = () => {
       />
 
       {/* Section Header */}
-      <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 px-2">
-        <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[#FFE494] mb-3">
+      <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 px-2">
+        <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[#FFE494] mb-2">
           New Year 2027 Special Offer
         </p>
-        <h2 className="font-editorial text-[clamp(2.1rem,4.2vw,3.5rem)] font-bold leading-[1.1] heading-champagne text-balance">
-          A Small Investment in Your Entire Year
+        <h2 className="font-editorial text-[clamp(2rem,4vw,3.3rem)] font-bold leading-[1.1] heading-champagne text-balance">
+          Your Full-Year Yearly Membership
         </h2>
-        <p className="mt-3.5 text-[15px] sm:text-base text-[#F5EFE2]/92 leading-[1.7]">
-          One complete yearly membership giving you daily mindfulness, live sangha sessions, and a full year of personal transformation.
+        <p className="mt-2.5 text-[14.5px] sm:text-base text-[#F5EFE2]/92 leading-[1.6]">
+          One simple plan with 365 days of guided practice, live sessions, and community support.
         </p>
       </div>
 
@@ -161,7 +161,7 @@ export const PricingSection: React.FC = () => {
         </div>
       </div>
 
-      <LotusDivider tone="ivory" className="mt-12 sm:mt-14" />
+      <LotusDivider tone="ivory" className="mt-8 sm:mt-10" />
     </section>
   );
 };

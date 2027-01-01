@@ -8,7 +8,7 @@ export const HeroBanner: React.FC = () => {
   return (
     <section
       id="hero-banner"
-      className="relative pt-8 sm:pt-12 lg:pt-14 pb-12 sm:pb-16 lg:pb-18 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto z-10"
+      className="relative pt-3 sm:pt-5 lg:pt-6 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto z-10"
       aria-label="Monkhood Club New Year 2027 Special Offer"
     >
       {/* Rich Emerald & Champagne-Gold Ambient Halo Behind Hero */}
@@ -17,25 +17,14 @@ export const HeroBanner: React.FC = () => {
         aria-hidden="true"
       />
 
-      {/* Brand Eyebrow */}
-      <div className="text-center mb-6 sm:mb-8">
-        <div className="inline-flex items-center justify-center gap-2.5 px-5 sm:px-6 py-2 rounded-full bg-[#06211A]/95 border border-[#C6A15B]/75 shadow-[0_0_24px_rgba(198,161,91,0.28)]">
-          <LotusIcon className="w-4 h-3 sm:w-5 sm:h-3.5 text-[#FFE494] flex-shrink-0" />
-          <span className="text-[10.5px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#FFF1C2] whitespace-nowrap">
-            Monkhood Club · New Year 2027
-          </span>
-          <LotusIcon className="w-4 h-3 sm:w-5 sm:h-3.5 text-[#FFE494] flex-shrink-0" />
-        </div>
-      </div>
-
       {/* Spacious, Breathable & Clearly Highlighted Campaign Headline */}
-      <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-10 px-1">
+      <div className="text-center max-w-4xl mx-auto mb-5 sm:mb-7 px-1">
         <h1 className="font-editorial font-bold flex flex-col items-center">
-          <span className="text-[clamp(1.25rem,2.4vw,1.7rem)] font-semibold uppercase tracking-[0.22em] text-[#F5EFE0] leading-[1.35] mb-2.5 sm:mb-3">
+          <span className="text-[clamp(1.15rem,2.2vw,1.6rem)] font-semibold uppercase tracking-[0.22em] text-[#F5EFE0] leading-[1.3] mb-2">
             New Year.
           </span>
 
-          <span className="relative inline-block text-[clamp(1.95rem,4.1vw,3.15rem)] font-bold uppercase tracking-[0.09em] highlight-gold leading-[1.2] mb-3.5 sm:mb-4 pb-2">
+          <span className="relative inline-block text-[clamp(1.9rem,4vw,3.1rem)] font-bold uppercase tracking-[0.09em] highlight-gold leading-[1.18] mb-2.5 sm:mb-3 pb-1.5">
             New Intentions.
             <span
               aria-hidden="true"
@@ -43,13 +32,13 @@ export const HeroBanner: React.FC = () => {
             />
           </span>
 
-          <span className="text-[clamp(1.75rem,3.9vw,3.25rem)] font-bold uppercase tracking-[0.055em] heading-champagne leading-[1.2] text-balance max-w-3xl">
+          <span className="text-[clamp(1.65rem,3.7vw,3.1rem)] font-bold uppercase tracking-[0.055em] heading-champagne leading-[1.18] text-balance max-w-3xl">
             A New Beginning Within.
           </span>
         </h1>
 
-        <p className="mt-5 sm:mt-6 text-[15px] sm:text-base lg:text-[17px] leading-[1.7] text-[#F5EFE2]/92 max-w-2xl mx-auto">
-          Discover mindfulness, Buddhist wisdom, daily meditation, and meaningful personal transformation inside Monkhood Club.
+        <p className="mt-4 sm:mt-5 text-[14.5px] sm:text-base leading-[1.6] text-[#F5EFE2]/92 max-w-xl mx-auto">
+          Daily mindfulness, Buddhist wisdom, and calm personal growth for 2027.
         </p>
       </div>
 
@@ -134,8 +123,8 @@ export const HeroBanner: React.FC = () => {
       </div>
 
       {/* Ultra-Clear High-Contrast ₹399 Offer Strip & Primary CTA */}
-      <div className="mt-8 sm:mt-11 text-center max-w-2xl mx-auto">
-        <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5 px-7 sm:px-10 py-5 rounded-3xl bg-[#041813]/96 border-2 border-[#E6BD68]/80 shadow-[0_18px_48px_rgba(0,0,0,0.85),0_0_38px_rgba(230,189,104,0.28)] mb-6 sm:mb-7">
+      <div className="mt-6 sm:mt-9 text-center max-w-2xl mx-auto">
+        <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 px-6 sm:px-9 py-4 rounded-3xl bg-[#041813]/96 border-2 border-[#E6BD68]/80 shadow-[0_18px_48px_rgba(0,0,0,0.85),0_0_38px_rgba(230,189,104,0.28)] mb-5 sm:mb-6">
           <div className="text-center sm:text-left">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-[#FFE494]">
               New Year 2027 Special Offer
@@ -145,7 +134,7 @@ export const HeroBanner: React.FC = () => {
             </p>
           </div>
 
-          <span className="hidden sm:block w-px h-10 bg-[#C6A15B]/45" aria-hidden="true" />
+          <span className="hidden sm:block w-px h-9 bg-[#C6A15B]/45" aria-hidden="true" />
 
           <div className="flex items-baseline gap-3 tabular-nums-lining">
             <del className="font-price text-2xl sm:text-3xl font-semibold text-[#C8D4C5] decoration-[#F06D54] decoration-[2.5px]">
@@ -173,7 +162,7 @@ export const HeroBanner: React.FC = () => {
             onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
             onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
             onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
-            className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[260px] px-9 sm:px-12 py-4 rounded-full text-sm sm:text-[15px] font-extrabold tracking-[0.12em] uppercase leading-none min-h-[54px] sm:min-h-[58px] whitespace-nowrap"
+            className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[260px] px-9 sm:px-12 py-4 rounded-full text-sm sm:text-[15px] font-extrabold tracking-[0.12em] uppercase leading-none min-h-[54px] sm:min-h-[56px] whitespace-nowrap"
           >
             <span
               aria-hidden="true"
@@ -184,12 +173,12 @@ export const HeroBanner: React.FC = () => {
             </span>
           </a>
 
-          <p className="mt-3.5 text-xs sm:text-sm text-[#FFE494]/92 font-semibold tracking-wide">
+          <p className="mt-3 text-xs sm:text-sm text-[#FFE494]/92 font-semibold tracking-wide">
             Limited seats at {CAMPAIGN.offerPrice} · Limited time only
           </p>
         </div>
 
-        <LotusDivider tone="ivory" className="mt-9 sm:mt-11" />
+        <LotusDivider tone="ivory" className="mt-7 sm:mt-8" />
       </div>
     </section>
   );

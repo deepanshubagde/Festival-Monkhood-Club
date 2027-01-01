@@ -101,7 +101,7 @@ export const AppShowcaseSection: React.FC = () => {
   return (
     <section
       id="app-showcase-section"
-      className="section-scrim relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 z-10 overflow-hidden scroll-mt-20"
+      className="section-scrim relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 z-10 overflow-hidden scroll-mt-20"
       aria-label="Monkhood Club Mobile App Showcase"
     >
       <div className="max-w-6xl mx-auto relative">
@@ -111,17 +111,17 @@ export const AppShowcaseSection: React.FC = () => {
           aria-hidden="true"
         />
 
-        <div className="text-center max-w-3xl mx-auto mb-9 sm:mb-12">
-          <p className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[#FFE494] mb-3">
+        <div className="text-center max-w-3xl mx-auto mb-7 sm:mb-9">
+          <p className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[#FFE494] mb-2.5">
             <Smartphone className="w-4 h-4 text-[#FFE494]" />
             <span>Android, iOS &amp; Web</span>
             <Laptop className="w-4 h-4 text-[#FFE494]" />
           </p>
-          <h2 className="font-editorial text-[clamp(2.1rem,4vw,3.35rem)] font-bold leading-[1.12] heading-champagne text-balance">
+          <h2 className="font-editorial text-[clamp(2rem,3.9vw,3.2rem)] font-bold leading-[1.12] heading-champagne text-balance">
             Get the Monkhood Club App
           </h2>
-          <p className="mt-3.5 text-[15.5px] sm:text-base text-[#F5EFE2] max-w-xl mx-auto leading-[1.68] font-medium">
-            Access your digital sangha, live Sunday community sessions, meditation vault, and mastercourses across Android, iOS, and Web.
+          <p className="mt-2.5 text-[14.5px] sm:text-base text-[#F5EFE2] max-w-lg mx-auto leading-[1.6] font-medium">
+            Your sangha, live sessions, and meditation library — all in one app.
           </p>
         </div>
 

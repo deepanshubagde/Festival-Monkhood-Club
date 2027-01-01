@@ -2,7 +2,6 @@ import React from 'react';
 import { TopNavbar } from './components/TopNavbar';
 import { AmbientBackground } from './components/AmbientBackground';
 import { HeroBanner } from './components/HeroBanner';
-import { ExperienceSection } from './components/ExperienceSection';
 import { PricingSection } from './components/PricingSection';
 import { AccessGuideSection } from './components/AccessGuideSection';
 import { AppShowcaseSection } from './components/AppShowcaseSection';
@@ -24,14 +23,24 @@ export default function App() {
       {/* Fixed Shiny Urgency Top Bar + Draped Golden String Lights */}
       <TopNavbar />
 
-      {/* Main Campaign Flow */}
+      {/* Streamlined, High-Converting Campaign Flow */}
       <main className="relative z-10">
+        {/* Hero Section with Highlighted Headline & Promotional Banner */}
         <HeroBanner />
-        <ExperienceSection />
+
+        {/* Yearly Membership Offer & Prominent ₹399 Pricing */}
         <PricingSection />
+
+        {/* Simple Onboarding — Moved Upward Immediately After Offer */}
         <AccessGuideSection />
+
+        {/* Interactive Monkhood Club App Showcase */}
         <AppShowcaseSection />
+
+        {/* Compact Highlights & Final Conversion Callout */}
         <BenefitsSection />
+
+        {/* Support Card */}
         <HelpSection />
       </main>
 
