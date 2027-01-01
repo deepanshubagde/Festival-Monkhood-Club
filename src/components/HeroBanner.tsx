@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CAMPAIGN, prefetchCheckout, triggerHaptic } from '../config/campaign';
+import { trackCtaClick } from '../config/analytics';
 import { LotusDivider, LotusIcon } from './LotusMotif';
 
 export const HeroBanner: React.FC = () => {
@@ -37,8 +38,11 @@ export const HeroBanner: React.FC = () => {
           </span>
         </h1>
 
-        <p className="mt-4 sm:mt-5 text-[14.5px] sm:text-base leading-[1.6] text-[#F5EFE2]/92 max-w-xl mx-auto">
-          Daily mindfulness, Buddhist wisdom, and calm personal growth for 2027.
+        <p className="mt-4 sm:mt-5 text-[15px] sm:text-[17px] font-semibold leading-[1.55] text-[#FFF4D1] max-w-2xl mx-auto">
+          Start Your Year with Mindfulness, Learning &amp; Inner Growth.
+        </p>
+        <p className="mt-2 text-[13.5px] sm:text-[15px] leading-[1.65] text-[#F5EFE2]/90 max-w-2xl mx-auto">
+          Become a part of Monkhood Club and build a more mindful, meaningful and balanced lifestyle through daily practices, guided learning and a supportive community.
         </p>
       </div>
 
@@ -54,7 +58,8 @@ export const HeroBanner: React.FC = () => {
           href={CAMPAIGN.checkoutUrl}
           target="_self"
           rel="noopener"
-          aria-label="Claim Monkhood Club New Year 2027 Special Offer — Yearly Membership ₹399"
+          aria-label="Join Monkhood Club Now — Yearly Membership ₹399"
+          onClick={() => trackCtaClick('hero_banner')}
           onPointerEnter={() => prefetchCheckout()}
           onPointerDown={e => {
             e.currentTarget.setAttribute('data-active', 'true');
@@ -94,9 +99,12 @@ export const HeroBanner: React.FC = () => {
                   New Year 2027 Special Offer
                 </p>
                 <p className="mt-3 text-lg sm:text-2xl tabular-nums-lining">
-                  Flat 20% Off Yearly Membership ·{' '}
+                  Yearly Membership ·{' '}
                   <del className="opacity-70 mr-2">{CAMPAIGN.originalPrice}</del>
                   <strong className="price-399-highlight">{CAMPAIGN.offerPrice}</strong>
+                </p>
+                <p className="mt-1.5 text-sm sm:text-base text-[#FFE494] font-semibold">
+                  Save {CAMPAIGN.savingsAmount} · {CAMPAIGN.discountLabel}
                 </p>
               </div>
             )}
@@ -124,17 +132,20 @@ export const HeroBanner: React.FC = () => {
 
       {/* Ultra-Clear High-Contrast ₹399 Offer Strip & Primary CTA */}
       <div className="mt-6 sm:mt-9 text-center max-w-2xl mx-auto">
-        <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-5 px-6 sm:px-9 py-4 rounded-3xl bg-[#041813]/96 border-2 border-[#E6BD68]/80 shadow-[0_18px_48px_rgba(0,0,0,0.85),0_0_38px_rgba(230,189,104,0.28)] mb-5 sm:mb-6">
+        <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-5 px-5 sm:px-9 py-4 rounded-3xl bg-[#041813]/96 border-2 border-[#E6BD68]/80 shadow-[0_18px_48px_rgba(0,0,0,0.85),0_0_38px_rgba(230,189,104,0.28)] mb-5 sm:mb-6">
           <div className="text-center sm:text-left">
             <p className="text-[11px] sm:text-xs font-bold tracking-[0.16em] uppercase text-[#FFE494]">
               New Year 2027 Special Offer
             </p>
-            <p className="text-xs sm:text-[13px] font-semibold text-[#F5EFE2]/88 mt-0.5">
-              Flat 20% Off · Yearly Membership
+            <p className="text-xs sm:text-[13px] font-semibold text-[#F5EFE2]/92 mt-0.5 uppercase tracking-[0.1em]">
+              Yearly Membership
+            </p>
+            <p className="text-[11.5px] sm:text-xs font-semibold text-[#FFE494]/95 mt-0.5 tabular-nums-lining">
+              Save {CAMPAIGN.savingsAmount} | {CAMPAIGN.discountLabel}
             </p>
           </div>
 
-          <span className="hidden sm:block w-px h-9 bg-[#C6A15B]/45" aria-hidden="true" />
+          <span className="hidden sm:block w-px h-11 bg-[#C6A15B]/45" aria-hidden="true" />
 
           <div className="flex items-baseline gap-3 tabular-nums-lining">
             <del className="font-price text-2xl sm:text-3xl font-semibold text-[#C8D4C5] decoration-[#F06D54] decoration-[2.5px]">
@@ -152,7 +163,8 @@ export const HeroBanner: React.FC = () => {
             href={CAMPAIGN.checkoutUrl}
             target="_self"
             rel="noopener"
-            aria-label="Claim Your Offer — Yearly Membership ₹399"
+            aria-label="Join Monkhood Club Now — Yearly Membership ₹399"
+            onClick={() => trackCtaClick('hero_primary')}
             onPointerEnter={() => prefetchCheckout()}
             onPointerDown={e => {
               e.currentTarget.setAttribute('data-active', 'true');
@@ -162,19 +174,19 @@ export const HeroBanner: React.FC = () => {
             onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
             onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
             onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
-            className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[260px] px-9 sm:px-12 py-4 rounded-full text-sm sm:text-[15px] font-extrabold tracking-[0.12em] uppercase leading-none min-h-[54px] sm:min-h-[56px] whitespace-nowrap"
+            className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[270px] px-7 sm:px-11 py-4 rounded-full text-[13px] sm:text-[15px] font-extrabold tracking-[0.1em] sm:tracking-[0.12em] uppercase leading-none min-h-[54px] sm:min-h-[56px] whitespace-nowrap"
           >
             <span
               aria-hidden="true"
               className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-shimmer pointer-events-none"
             />
             <span className="relative z-10 flex items-center justify-center w-full text-center">
-              Claim Your Offer
+              Join Monkhood Club Now
             </span>
           </a>
 
-          <p className="mt-3 text-xs sm:text-sm text-[#FFE494]/92 font-semibold tracking-wide">
-            Limited seats at {CAMPAIGN.offerPrice} · Limited time only
+          <p className="mt-3 text-xs sm:text-[13px] text-[#FFE494]/95 font-bold tracking-[0.12em] uppercase">
+            {CAMPAIGN.urgencyLabel}
           </p>
         </div>
 

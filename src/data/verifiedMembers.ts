@@ -257,7 +257,7 @@ export const MEMBER_POPUP_ENTRIES: MemberPopupEntry[] = [
     firstName: 'Varun',
     initials: 'VC',
     action: 'unlocked Yearly Plan!',
-    quote: 'Claimed Flat 20% Off for New Year 2027',
+    quote: 'Claimed the New Year 2027 Offer (Save ₹213!)',
     emoji: '🌟',
   },
   {

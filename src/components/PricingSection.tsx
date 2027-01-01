@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, ShieldCheck } from 'lucide-react';
 import { CAMPAIGN, prefetchCheckout, triggerHaptic } from '../config/campaign';
+import { trackCtaClick } from '../config/analytics';
 import { LotusDivider, LotusIcon } from './LotusMotif';
 
 const yearlyFeatures = [
@@ -40,11 +41,11 @@ export const PricingSection: React.FC = () => {
         <p className="text-xs sm:text-[13px] font-bold tracking-[0.2em] uppercase text-[#FFE494] mb-2">
           New Year 2027 Special Offer
         </p>
-        <h2 className="font-editorial text-[clamp(2rem,4vw,3.3rem)] font-bold leading-[1.1] heading-champagne text-balance">
-          Your Full-Year Yearly Membership
+        <h2 className="font-editorial text-[clamp(2rem,4vw,3.2rem)] font-bold leading-[1.12] heading-champagne uppercase text-balance">
+          Your New Year Membership Offer
         </h2>
         <p className="mt-2.5 text-[14.5px] sm:text-base text-[#F5EFE2]/92 leading-[1.6]">
-          One simple plan with 365 days of guided practice, live sessions, and community support.
+          One simple yearly plan with 365 days of guided practice, live sessions, courses and community support.
         </p>
       </div>
 
@@ -56,9 +57,9 @@ export const PricingSection: React.FC = () => {
         >
           {/* Floating Lotus Offer Header Medallion */}
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 z-20">
-            <span className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-[#F4E3B4] via-[#DCBC76] to-[#F4E3B4] text-[#06211A] font-extrabold text-[11px] sm:text-xs tracking-[0.16em] uppercase shadow-[0_0_25px_rgba(220,188,118,0.65)] border border-[#FFF9E6] whitespace-nowrap">
-              <LotusIcon className="w-4 h-3 text-[#06211A]" />
-              <span>Flat 20% Off · New Year Offer</span>
+            <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-1.5 rounded-full bg-gradient-to-r from-[#F4E3B4] via-[#DCBC76] to-[#F4E3B4] text-[#06211A] font-extrabold text-[9.5px] sm:text-xs tracking-[0.08em] sm:tracking-[0.14em] uppercase shadow-[0_0_25px_rgba(220,188,118,0.65)] border border-[#FFF9E6] whitespace-nowrap">
+              <LotusIcon className="w-3.5 h-2.5 sm:w-4 sm:h-3 text-[#06211A]" />
+              <span>{CAMPAIGN.discountLabel} · New Year Offer</span>
             </span>
           </div>
 
@@ -93,10 +94,18 @@ export const PricingSection: React.FC = () => {
                   </span>
                 </div>
 
-                <p className="mt-3.5 text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase text-[#06211A] bg-[#FFE494] px-4 py-1 rounded-full">
-                  Flat 20% Off · Save ₹100
+                <p className="mt-3.5 text-[11.5px] sm:text-[13px] font-bold tracking-[0.1em] sm:tracking-[0.12em] uppercase text-[#06211A] bg-[#FFE494] px-4 py-1 rounded-full tabular-nums-lining">
+                  You Save {CAMPAIGN.savingsAmount} · {CAMPAIGN.discountLabel}
+                </p>
+
+                <p className="mt-3 text-xs sm:text-[13px] font-bold tracking-[0.14em] uppercase text-[#FFE494]">
+                  {CAMPAIGN.urgencyLabel}
                 </p>
               </div>
+
+              <p className="mt-4 text-[13px] sm:text-sm text-[#F5EFE2]/88 max-w-md mx-auto leading-relaxed">
+                This yearly membership includes all Monkhood Club membership benefits, live sessions, community access and courses listed below.
+              </p>
             </div>
 
             {/* Genuine Yearly Features List */}
@@ -127,7 +136,8 @@ export const PricingSection: React.FC = () => {
                 href={CAMPAIGN.checkoutUrl}
                 target="_self"
                 rel="noopener"
-                aria-label="Claim Your Offer — Yearly Membership ₹399"
+                aria-label="Get Your Membership Now — Yearly Membership ₹399"
+                onClick={() => trackCtaClick('pricing_section')}
                 onPointerEnter={() => prefetchCheckout()}
                 onPointerDown={e => {
                   e.currentTarget.setAttribute('data-active', 'true');
@@ -137,19 +147,19 @@ export const PricingSection: React.FC = () => {
                 onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
                 onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
                 onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
-                className="btn-gold-shimmer animate-gold-pulse w-full inline-flex items-center justify-center text-center py-4 px-8 rounded-full text-sm sm:text-[15px] font-extrabold tracking-[0.12em] uppercase leading-none min-h-[56px] whitespace-nowrap"
+                className="btn-gold-shimmer animate-gold-pulse w-full inline-flex items-center justify-center text-center py-4 px-6 sm:px-8 rounded-full text-[13px] sm:text-[15px] font-extrabold tracking-[0.1em] sm:tracking-[0.12em] uppercase leading-none min-h-[56px] whitespace-nowrap"
               >
                 <span
                   aria-hidden="true"
                   className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-shimmer pointer-events-none"
                 />
                 <span className="relative z-10 flex items-center justify-center w-full text-center">
-                  Claim Your Offer
+                  Get Your Membership Now
                 </span>
               </a>
 
-              <p className="mt-3 text-xs sm:text-[13px] font-semibold text-[#FFE494]">
-                Limited seats · Limited time New Year 2027 pricing
+              <p className="mt-3 text-xs sm:text-[13px] font-bold tracking-[0.12em] uppercase text-[#FFE494]">
+                {CAMPAIGN.urgencyLabel}
               </p>
 
               <div className="mt-2.5 flex items-center justify-center gap-2 text-xs sm:text-[13px] text-[#C8D4C5]">

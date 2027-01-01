@@ -10,6 +10,7 @@ import {
   MessageSquare,
 } from 'lucide-react';
 import { CAMPAIGN, prefetchCheckout, triggerHaptic } from '../config/campaign';
+import { trackCtaClick } from '../config/analytics';
 
 interface AppTab {
   id: string;
@@ -273,7 +274,8 @@ export const AppShowcaseSection: React.FC = () => {
           href={CAMPAIGN.checkoutUrl}
           target="_self"
           rel="noopener"
-          aria-label="Claim Your Offer — Get Instant Monkhood Club App Access for ₹399"
+          aria-label="Join Monkhood Club Now — Get Instant Monkhood Club App Access for ₹399"
+          onClick={() => trackCtaClick('app_showcase')}
           onPointerEnter={() => prefetchCheckout()}
           onPointerDown={e => {
             e.currentTarget.setAttribute('data-active', 'true');
@@ -283,14 +285,14 @@ export const AppShowcaseSection: React.FC = () => {
           onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
           onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
           onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
-          className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[260px] px-9 sm:px-12 py-4 rounded-full text-sm sm:text-[15px] font-extrabold tracking-[0.12em] uppercase leading-none min-h-[54px] whitespace-nowrap"
+          className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[270px] px-7 sm:px-11 py-4 rounded-full text-[13px] sm:text-[15px] font-extrabold tracking-[0.1em] sm:tracking-[0.12em] uppercase leading-none min-h-[54px] whitespace-nowrap"
         >
           <span
             aria-hidden="true"
             className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-shimmer pointer-events-none"
           />
           <span className="relative z-10 flex items-center justify-center w-full text-center">
-            Claim Your Offer
+            Join Monkhood Club Now
           </span>
         </a>
         <p className="mt-3 text-xs sm:text-[13px] text-[#F5EFE2]/86 tabular-nums-lining">

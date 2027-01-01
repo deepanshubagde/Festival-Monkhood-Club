@@ -10,6 +10,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 import { CAMPAIGN, prefetchCheckout, triggerHaptic } from '../config/campaign';
+import { trackCtaClick } from '../config/analytics';
 import { LotusDivider } from './LotusMotif';
 
 const benefitsList = [
@@ -35,8 +36,8 @@ export const BenefitsSection: React.FC = () => {
           <p className="text-xs sm:text-[13px] font-bold tracking-[0.22em] uppercase text-[#FFE494] mb-2">
             Your Digital Sangha Experience
           </p>
-          <h2 className="font-editorial text-[clamp(2rem,3.9vw,3.1rem)] font-bold leading-[1.12] heading-champagne text-balance">
-            A Sacred Space for Consistent Growth
+          <h2 className="font-editorial text-[clamp(1.9rem,3.8vw,3rem)] font-bold leading-[1.14] heading-champagne uppercase text-balance">
+            A Community Built Around Learning &amp; Inner Growth
           </h2>
         </div>
 
@@ -67,7 +68,7 @@ export const BenefitsSection: React.FC = () => {
         <div className="rounded-[28px] p-[2px] bg-gradient-to-r from-[#C6A15B]/75 via-[#FFF4D1]/95 to-[#C6A15B]/75 emerald-card-glow-featured max-w-3xl mx-auto">
           <div className="rounded-[26px] px-6 py-10 sm:px-12 sm:py-13 emerald-card-surface text-center">
             <p className="text-xs sm:text-[13px] font-bold tracking-[0.18em] uppercase text-[#FFE494] mb-4">
-              New Year 2027 Offer – Limited Seats · Limited Time Only!
+              {CAMPAIGN.urgencyLabel}
             </p>
             <h3 className="font-editorial text-[clamp(2rem,4.2vw,3.1rem)] font-bold leading-[1.18] tracking-[0.01em] text-[#FFF9EF] mb-5 text-balance">
               <span className="block mb-1.5">Step Into 2027 With</span>
@@ -88,7 +89,7 @@ export const BenefitsSection: React.FC = () => {
                 {CAMPAIGN.offerPrice}
               </strong>
               <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#06211A] bg-gradient-to-r from-[#FFF3C4] to-[#E0B961] px-2.5 py-0.5 rounded-full">
-                {CAMPAIGN.discountLabel}
+                You Save {CAMPAIGN.savingsAmount} · {CAMPAIGN.discountLabel}
               </span>
             </div>
 
@@ -98,7 +99,8 @@ export const BenefitsSection: React.FC = () => {
                 href={CAMPAIGN.checkoutUrl}
                 target="_self"
                 rel="noopener"
-                aria-label="Claim Your Offer — Yearly Membership ₹399"
+                aria-label="Join Monkhood Club Now — Yearly Membership ₹399"
+                onClick={() => trackCtaClick('final_cta')}
                 onPointerEnter={() => prefetchCheckout()}
                 onPointerDown={e => {
                   e.currentTarget.setAttribute('data-active', 'true');
@@ -108,14 +110,14 @@ export const BenefitsSection: React.FC = () => {
                 onPointerUp={e => e.currentTarget.removeAttribute('data-active')}
                 onPointerCancel={e => e.currentTarget.removeAttribute('data-active')}
                 onPointerLeave={e => e.currentTarget.removeAttribute('data-active')}
-                className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[270px] px-9 sm:px-12 py-4 rounded-full text-sm sm:text-[15px] font-extrabold tracking-[0.12em] uppercase leading-none min-h-[58px] whitespace-nowrap"
+                className="btn-gold-shimmer animate-gold-pulse inline-flex items-center justify-center text-center w-full sm:w-auto sm:min-w-[280px] px-7 sm:px-11 py-4 rounded-full text-[13px] sm:text-[15px] font-extrabold tracking-[0.1em] sm:tracking-[0.12em] uppercase leading-none min-h-[58px] whitespace-nowrap"
               >
                 <span
                   aria-hidden="true"
                   className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/75 to-transparent animate-shimmer pointer-events-none"
                 />
                 <span className="relative z-10 flex items-center justify-center w-full text-center">
-                  Claim Your Offer
+                  Join Monkhood Club Now
                 </span>
               </a>
             </div>

@@ -73,13 +73,12 @@ export const TopNavbar: React.FC = () => {
           className="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-[#FFF3C4]/38 to-transparent animate-shimmer pointer-events-none"
         />
         <p className="relative text-[10px] sm:text-xs md:text-[12.5px] font-extrabold tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[#FFF6D6] champagne-glow-text leading-tight">
-          <span aria-hidden="true">✨ </span>
           <span className="text-[#FFE494]">NEW YEAR 2027</span>
           <span className="hidden sm:inline"> SPECIAL OFFER</span>
-          {' '}– 20% OFF
+          {' '}· ~35% OFF
           <span className="hidden sm:inline text-[#E6BD68]/80 mx-2">|</span>
           <span className="block sm:inline text-[#FFE082] mt-0.5 sm:mt-0">
-            LIMITED SEATS · LIMITED TIME ONLY!
+            LIMITED-TIME NEW YEAR OFFER
           </span>
         </p>
       </div>

@@ -45,7 +45,7 @@ class AppErrorBoundary extends React.Component<
             New Year 2027 Special Offer — ₹399
           </h1>
           <p style={{ maxWidth: '400px', fontSize: '15px', lineHeight: 1.6, opacity: 0.9 }}>
-            Flat 20% Off Yearly Membership (Regular ₹499). Refresh the page or go straight to checkout below.
+            Save ₹213 (approximately 35% off regular ₹612) on the Yearly Membership. Refresh the page or go straight to checkout below.
           </p>
           <a
             href={CAMPAIGN.checkoutUrl}
@@ -63,7 +63,7 @@ class AppErrorBoundary extends React.Component<
               fontSize: '13px',
             }}
           >
-            Claim Your Offer
+            Join Monkhood Club Now
           </a>
         </div>
       );
